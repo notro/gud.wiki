@@ -13,3 +13,30 @@ that.
 Version 1 of the patchset based on the downstream Raspberry Pi repo is available here (graphics support for Pi4 is missing in mainline, patches are on the ML):
 
 https://github.com/notro/linux/tree/gud_drm-1
+
+## Tearing
+
+One main factor for tearing is the size of the transfer buffer. The device announces how much it can receive (and decompress) in one transfer.
+The host tries to kmalloc a buffer of this size and keeps cutting it in half until it succeeds.
+The maximum size for this buffer is 4MB by default ([KMALLOC_MAX_SIZE](https://elixir.bootlin.com/linux/latest/ident/KMALLOC_MAX_SIZE)). 1920x1080@RG16 fits in 4MB.
+If the update doesn't fit in this buffer (uncompressed), it will split it into multiple updates.
+When showing a movie this causes a constant tearing line where the split is.
+
+Solutions:
+
+1. Increase CONFIG_FORCE_MAX_ZONEORDER (KMALLOC_MAX_SIZE), but it has to be done on both the host and the device
+(distros probably don't want to increase this just for a usb driver). 
+I tried using a scatter/gather buffer ([usb_sg_init](https://elixir.bootlin.com/linux/latest/ident/usb_sg_init)) in the host to work around KMALLOC_MAX_SIZE, but that gave me bounce buffers ([swiotlb](https://elixir.bootlin.com/linux/latest/source/kernel/dma/swiotlb.c)) on Pi4 (and: swiotlb buffer is full).
+
+2. Change the protocol and let the device know that a split frame is coming so it can decompress each part into a temporary buffer and then apply it in one go.
+
+3. The lz4 library in the kernel has only support for the block format, not the [LZ4 Frame format](https://github.com/lz4/lz4/blob/dev/doc/lz4_Frame_format.md).
+Maybe that could have helped, I don't know, I'm a noob here.
+
+Device side tearing
+
+Received updates are decompressed/copied into the framebuffer that's being scanned out, so tearing is possible.
+Double buffering/page flipping could be used for full frames, but well behaving userspace doesn't send many of those, so very little impact.
+Double buffering on all updates would require memcpy between buffers locally, hampering performance.
+Maybe a Pi4 could get away with it without loosing too much performance, but a Pi Zero would certainly not ([memory bandwidth](https://magpi.raspberrypi.org/articles/raspberry-pi-specs-benchmarks)).
+
