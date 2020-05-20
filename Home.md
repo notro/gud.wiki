@@ -40,3 +40,6 @@ Double buffering/page flipping could be used for full frames, but well behaving 
 Double buffering on all updates would require memcpy between buffers locally, hampering performance.
 Maybe a Pi4 could get away with it without loosing too much performance, but a Pi Zero would certainly not ([memory bandwidth](https://magpi.raspberrypi.org/articles/raspberry-pi-specs-benchmarks)).
 
+## Microcontroller implementation
+
+I have hacked together something: [STM32F769I-DISCO](https://github.com/notro/gud/tree/master/STM32F769I-DISCO)
