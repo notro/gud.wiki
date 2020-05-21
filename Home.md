@@ -14,6 +14,41 @@ Version 1 of the patchset based on the downstream Raspberry Pi repo is available
 
 https://github.com/notro/linux/tree/gud_drm-1
 
+## Performance
+
+The one thing that decides how useful this all is, is how smooth an experience it gives.
+My hope was that it should not be noticeably laggy with ordinary office use on 1920x1080@RG16.
+I'm pleased to see that it's also possible to watch youtube movies, although not in fullscreen.
+
+
+Some of the main factors that affects performance:
+
+- Display resolution
+
+- Userspace providing damage reports ([FB_DAMAGE_CLIPS](https://www.kernel.org/doc/html/latest/gpu/drm-kms.html#fb-damage-clips) or [DRM_IOCTL_MODE_DIRTYFB](https://www.kernel.org/doc/html/latest/gpu/drm-kms.html#c.drm_atomic_helper_dirtyfb))
+
+- Color depth ([DRM_CAP_DUMB_PREFERRED_DEPTH](https://elixir.bootlin.com/linux/latest/ident/DRM_CAP_DUMB_PREFERRED_DEPTH) = 16 if RGB565)
+
+- How well the frames compress ([lz4](https://github.com/lz4/lz4))
+
+- USB2 vs. USB3
+
+- Gadget device memory bandwidth, CPU power for decompression
+
+- (Big endian hosts will have to do byte swapping on the frames)
+
+
+I've tested these:
+
+- xorg-server on Pi4. This was nice and smooth since it uses DRM_IOCTL_MODE_DIRTYFB and honours DRM_CAP_DUMB_PREFERRED_DEPTH.
+
+- Ubuntu 20.04 GNOME on x86. This was useable, but not so good for movies.
+GNOME doesn't look at DRM_CAP_DUMB_PREFERRED_DEPTH and doesn't set FB_DAMAGE_CLIPS on the pageflips.
+
+
+I've made a short video to show what it looks like: https://youtu.be/AhGZWwUm8JU
+
+
 ## Tearing
 
 One main factor for tearing is the size of the transfer buffer. The device announces how much it can receive (and decompress) in one transfer.
