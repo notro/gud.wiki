@@ -75,6 +75,20 @@ Double buffering/page flipping could be used for full frames, but well behaving 
 Double buffering on all updates would require memcpy between buffers locally, hampering performance.
 Maybe a Pi4 could get away with it without loosing too much performance, but a Pi Zero would certainly not ([memory bandwidth](https://magpi.raspberrypi.org/articles/raspberry-pi-specs-benchmarks)).
 
+
 ## Microcontroller implementation
 
 I have hacked together something: [STM32F769I-DISCO](https://github.com/notro/gud/tree/master/STM32F769I-DISCO)
+
+
+## Misc
+
+One use case for these drivers is reusing old tablets and cell phones as USB displays.
+
+The Pi4 has two hdmi ports and I was asked if the driver supports that,
+and I've concluded that it would be too much work to implement at this point.
+It is possible to extend the protocol and implement it later.
+
+I have used a Pi4 as the gadget device during development since it has much better memory bandwith ([4000 vs 200 MBps](https://magpi.raspberrypi.org/articles/raspberry-pi-specs-benchmarks)) and CPU than the Pi Zero. They both have the same gadget controller (dwc2).
+
+I've tested this series with [usbip](wiki/usbip) by connecting 2 Pi4's over cabled gigabit network. It worked fine.
