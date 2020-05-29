@@ -46,8 +46,8 @@ I've tested these:
 
 - xorg-server on Pi4. This was nice and smooth since it uses DRM_IOCTL_MODE_DIRTYFB and honours DRM_CAP_DUMB_PREFERRED_DEPTH.
 
-- Ubuntu 20.04 GNOME on x86. This was useable, but not so good for movies.
-GNOME doesn't look at DRM_CAP_DUMB_PREFERRED_DEPTH and doesn't set FB_DAMAGE_CLIPS on the pageflips.
+- Ubuntu 20.04 GNOME (Wayland, X didn't work) on x86. This was useable, but not so good for movies.
+GNOME (mutter) doesn't look at DRM_CAP_DUMB_PREFERRED_DEPTH and doesn't set FB_DAMAGE_CLIPS on the pageflips.
 
 
 I've made a short video to show what it looks like: https://youtu.be/AhGZWwUm8JU
