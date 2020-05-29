@@ -14,6 +14,10 @@ Version 1 of the patchset based on the downstream Raspberry Pi repo is available
 
 https://github.com/notro/linux/tree/gud_drm-1
 
+## Images
+
+There are USB device images for the Raspberry Pi: [rpi-image](wiki/rpi-image)
+
 ## Performance
 
 The one thing that decides how useful this all is, is how smooth an experience it gives.
