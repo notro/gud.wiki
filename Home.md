@@ -10,6 +10,8 @@ that.
 
 - [[PATCH v2 00/10] Generic USB Display driver](https://lore.kernel.org/dri-devel/20200509141619.32970-1-noralf@tronnes.org/)
 
+- [[PATCH v3 0/6] Generic USB Display driver](https://lore.kernel.org/dri-devel/20200529175643.46094-1-noralf@tronnes.org/)
+
 Version 1 of the patchset based on the downstream Raspberry Pi repo is available here (graphics support for Pi4 is missing in mainline, patches are on the ML):
 
 https://github.com/notro/linux/tree/gud_drm-1
