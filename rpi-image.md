@@ -7,7 +7,7 @@ I have added a hack so that it only advertises RGB565. This is to speed up GNOME
 The kernel should not fixup userspace, hence this will-not-be-merged hack.
 Disable this by removing ```gud_drm_gadget.force_rg16``` from /boot/cmdline.txt.
 
-Image: [2020-05-29-raspbian-buster-lite-gud.zip](http://tronnes.org/downloads/2020-05-29-raspbian-buster-lite-gud.zip) ([How to install](https://www.raspberrypi.org/documentation/installation/installing-images/))
+Image: [2020-05-29-rpi-zero-gud.zip](http://tronnes.org/downloads/2020-05-29-rpi-zero-gud.zip) ([How to install](https://www.raspberrypi.org/documentation/installation/installing-images/))
 
 There's a serial console on the GPIO header and on the USB interface (to give easy access to kernel log should it be necessary to check for driver errors, username: root, no password).
 
@@ -35,7 +35,7 @@ On first poweron there are two reboots: first to expand fs, then to make fs read
 
 There's a console attached to the serial USB interface (username: pi, password: raspberry).
 
-Image: [2020-02-13-raspbian-buster-lite-gud-v3.zip](http://tronnes.org/downloads/2020-02-13-raspbian-buster-lite-gud-v3.zip) ([How to install](https://www.raspberrypi.org/documentation/installation/installing-images/))
+Image: [2020-05-29-raspbian-buster-lite-gud.zip](http://tronnes.org/downloads/2020-05-29-raspbian-buster-lite-gud.zip) ([How to install](https://www.raspberrypi.org/documentation/installation/installing-images/))
 
 
 Issues:
