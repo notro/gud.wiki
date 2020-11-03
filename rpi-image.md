@@ -1,7 +1,6 @@
 ## Raspberry Pi Zero image
 
 This image is built using buildroot and the kernel is based on [drm-misc-next](https://cgit.freedesktop.org/drm/drm-misc/tree/) which is currently at 5.7-rc1. I will make the buildroot source available later.
-The board need external power in order to work.
 
 I have added a hack so that it only advertises RGB565. This is to speed up GNOME Wayland which ignores DRM_CAP_DUMB_PREFERRED_DEPTH.
 The kernel should not fixup userspace, hence this will-not-be-merged hack.
