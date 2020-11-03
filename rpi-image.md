@@ -27,7 +27,6 @@ Mainline doesn't have support for Pi4 graphics yet, so I've made an image based 
 The DRM subsystem is changing rapidly so cherry-picking many commits from drm-misc-next makes this a brittle kernel.
 It works for USB display purposes at least (vd3 is broken, but it's not needed).
 The image sets up the Pi4 a USB display adapter (host driver is also included, also supports Pi Zero).
-The board needs external power in order to work. This means powering through the header (or use USB over IP and a network cable).
 
 It has the same RGB565 hack as the other image, but it's not enabled.
 
