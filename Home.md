@@ -1,26 +1,27 @@
 ```
 A while back I had the idea to turn a Raspberry Pi Zero into a $5
 USB to HDMI/SDTV/DSI/DPI display adapter.
-
-This series adds a USB host driver and a device/gadget driver to achieve
-that.
 ```
 
-- [[PATCH 00/10] Generic USB Display driver](https://lore.kernel.org/dri-devel/20200429124830.27475-1-noralf@tronnes.org/)
+### Version 4 of the patchset
 
-- [[PATCH v2 00/10] Generic USB Display driver](https://lore.kernel.org/dri-devel/20200509141619.32970-1-noralf@tronnes.org/)
+Submission: not yet submitted
 
-- [[PATCH v3 0/6] Generic USB Display driver](https://lore.kernel.org/dri-devel/20200529175643.46094-1-noralf@tronnes.org/)
+The host driver patches are available here: https://github.com/notro/gud
 
-Version 1 of the patchset based on the downstream Raspberry Pi repo is available here (graphics support for Pi4 is missing in mainline, patches are on the ML):
+The gadget driver patches are available here: https://github.com/notro/gud/tree/master/buildroot/external/board/raspberrypi/linux-patches
 
-https://github.com/notro/linux/tree/gud_drm-1
+Branch with all patches applied to the Raspberry Pi repo: https://github.com/notro/linux/tree/rpi-5.10.7-gud-v4
 
-## Images
+
+Images
+------
 
 There are USB device images for the Raspberry Pi: [rpi-image](wiki/rpi-image)
 
-## Performance
+
+Performance
+-----------
 
 The one thing that decides how useful this all is, is how smooth an experience it gives.
 My hope was that it should not be noticeably laggy with ordinary office use on 1920x1080@RG16.
@@ -55,7 +56,8 @@ GNOME (mutter) doesn't look at DRM_CAP_DUMB_PREFERRED_DEPTH and doesn't set FB_D
 I've made a short video to show what it looks like: https://youtu.be/AhGZWwUm8JU
 
 
-## Tearing
+Tearing
+-------
 
 One main factor for tearing is the size of the transfer buffer. The device announces how much it can receive (and decompress) in one transfer.
 The host tries to kmalloc a buffer of this size and keeps cutting it in half until it succeeds.
@@ -66,7 +68,7 @@ When showing a movie this causes a constant tearing line where the split is.
 Solutions:
 
 1. Increase CONFIG_FORCE_MAX_ZONEORDER (KMALLOC_MAX_SIZE), but it has to be done on both the host and the device
-(distros probably don't want to increase this just for a usb driver). 
+(distros probably don't want to increase this just for a usb driver).
 I tried using a scatter/gather buffer ([usb_sg_init](https://elixir.bootlin.com/linux/latest/ident/usb_sg_init)) in the host to work around KMALLOC_MAX_SIZE, but that gave me bounce buffers ([swiotlb](https://elixir.bootlin.com/linux/latest/source/kernel/dma/swiotlb.c)) on Pi4 (and: swiotlb buffer is full).
 
 2. Change the protocol and let the device know that a split frame is coming so it can decompress each part into a temporary buffer and then apply it in one go.
@@ -82,12 +84,16 @@ Double buffering on all updates would require memcpy between buffers locally, ha
 Maybe a Pi4 could get away with it without loosing too much performance, but a Pi Zero would certainly not ([memory bandwidth](https://magpi.raspberrypi.org/articles/raspberry-pi-specs-benchmarks)).
 
 
-## Microcontroller implementation
+Microcontroller implementation
+------------------------------
 
-I have hacked together something: [STM32F769I-DISCO](https://github.com/notro/gud/tree/master/STM32F769I-DISCO)
+- STM32F769I-DISCO (not updated to v4 yet): https://github.com/notro/gud/tree/master/STM32F769I-DISCO
+
+- LibOpenCM3 (not updated to v4 yet): https://github.com/hackerspace/libopencm3-gf32v-examples/tree/lr/gd32v/examples/gd32v/f103/polos-alef/usb-display
 
 
-## Misc
+Misc
+----
 
 One use case for these drivers is reusing old tablets and cell phones as USB displays.
 
@@ -97,4 +103,13 @@ It is possible to extend the protocol and implement it later.
 
 I have used a Pi4 as the gadget device during development since it has much better memory bandwith ([4000 vs 200 MBps](https://magpi.raspberrypi.org/articles/raspberry-pi-specs-benchmarks)) and CPU than the Pi Zero. They both have the same gadget controller (dwc2).
 
-I've tested this series with [usbip](wiki/usbip) by connecting 2 Pi4's over cabled gigabit network. It worked fine.
+
+History
+-------
+
+- [[PATCH 00/10] Generic USB Display driver](https://lore.kernel.org/dri-devel/20200429124830.27475-1-noralf@tronnes.org/)
+
+- [[PATCH v2 00/10] Generic USB Display driver](https://lore.kernel.org/dri-devel/20200509141619.32970-1-noralf@tronnes.org/)
+
+- [[PATCH v3 0/6] Generic USB Display driver](https://lore.kernel.org/dri-devel/20200529175643.46094-1-noralf@tronnes.org/)
+
