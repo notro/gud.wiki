@@ -1,294 +1,262 @@
-## Raspberry Pi Zero image
+Raspberry Pi images
+-------------------
 
-This image is built using buildroot and the kernel is based on [drm-misc-next](https://cgit.freedesktop.org/drm/drm-misc/tree/) which is currently at 5.7-rc1. I will make the buildroot source available later.
+* Raspberry Pi Zero (W): [gud-raspberrypi0-0.04.zip](http://tronnes.org/downloads/gud-raspberrypi0-0.04.zip)
+* Raspberry Pi 4: [gud-raspberrypi4-0.04.zip](http://tronnes.org/downloads/gud-raspberrypi4-0.04.zip)
 
-I have added a hack so that it only advertises RGB565. This is to speed up GNOME Wayland which ignores DRM_CAP_DUMB_PREFERRED_DEPTH.
-The kernel should not fixup userspace, hence this will-not-be-merged hack.
-Disable this by removing ```gud_drm_gadget.force_rg16``` from /boot/cmdline.txt.
+How to install: [Installing operating system images](https://www.raspberrypi.org/documentation/installation/installing-images/)
 
-Image: [2020-05-29-rpi-zero-gud.zip](http://tronnes.org/downloads/2020-05-29-rpi-zero-gud.zip) ([How to install](https://www.raspberrypi.org/documentation/installation/installing-images/))
-
-There's a serial console on the GPIO header and on the USB interface (to give easy access to kernel log should it be necessary to check for driver errors, username: root, no password).
-
-I will make the source public when I've had time to look at this BR2_EXTERNAL thing.
+Source: https://github.com/notro/gud/tree/master/buildroot
 
 
-### Issues
+USB connector
+-------------
 
-- The boot logo stays until connected.
+### Raspberry Pi Zero
 
-- The Pi's don't detect USB unplug, but will notice it when plugged in again. Downstream PR/discussion: [usb/dwc2: Set correct state on gadget disconnect](https://github.com/raspberrypi/linux/pull/3151)
+Connect the cable to the micro USB connector labeled USB.
 
+Do not simultaneously power the board through the PWR connector ([Using Both PWR and USB in OTG Mode on the Pi Zero](https://www.raspberrypi.org/forums/viewtopic.php?t=223891))
 
-## Raspberry Pi 4 image
+### Raspberry Pi 4
 
-Mainline doesn't have support for Pi4 graphics yet, so I've made an image based on Raspbian with a kernel based on the downstream Raspberry Pi repo (rpi-5.6.y).
-The DRM subsystem is changing rapidly so cherry-picking many commits from drm-misc-next makes this a brittle kernel.
-It works for USB display purposes at least (vd3 is broken, but it's not needed).
-The image sets up the Pi4 a USB display adapter (host driver is also included, also supports Pi Zero).
-
-It has the same RGB565 hack as the other image, but it's not enabled.
-
-On first poweron there are two reboots: first to expand fs, then to make fs read-only.
-
-There's a console attached to the serial USB interface (username: pi, password: raspberry).
-
-Image: [2020-05-29-raspbian-buster-lite-gud.zip](http://tronnes.org/downloads/2020-05-29-raspbian-buster-lite-gud.zip) ([How to install](https://www.raspberrypi.org/documentation/installation/installing-images/))
+Connect the cable to the USB-C connector.
 
 
-Issues:
+GNOME fixup
+-----------
 
-- Rebooting with USB connected often prevents reboot, unplugging sets it going.
+I have added a local patch so that the gadget only advertises RGB565. This is to speed up GNOME Wayland which ignores DRM_CAP_DUMB_PREFERRED_DEPTH and thus ends up using XRGB8888. Disable by removing ```gud_drm_gadget.force_rg16``` from ```<boot>/cmdline.txt```.
+
+The kernel should not fixup userspace so this patch will not be added to mainline.
 
 
-### Read-only fs
+Composite video
+---------------
 
-The filesystems are mounted read-only with an overlay fs on top. Use raspi-config to change.
+### Raspberry Pi Zero
 
-```
-$ mount
-overlay on / type overlay (rw,noatime,lowerdir=/lower,upperdir=/upper/data,workdir=/upper/work)
-/dev/mmcblk0p1 on /boot type vfat (ro,relatime,fmask=0022,dmask=0022,codepage=437,iocharset=ascii,shortname=mixed,errors=remount-ro)
+The Pi Zero doesn't have a 4-pole jack like the other Pi's, but it does have TV out pads: [Add RCA output to a Pi Zero](https://magpi.raspberrypi.org/articles/rca-pi-zero)
 
-$ sudo raspi-config
-    7 Advanced Options     Configure advanced settings
-    AB Overlay FS        Enable/Disable read-only file system
+Enable the composite connector by removing ```nocomposite``` from ```<boot>/config.txt```:
 
+```diff
+ [pi0]
+-dtoverlay=vc4-kms-v3d,noaudio,nocomposite
++dtoverlay=vc4-kms-v3d,noaudio
 ```
 
-### Create image
+I've added a few local [patches](https://github.com/notro/gud/tree/master/buildroot/external/board/raspberrypi/linux-patches) that changes vc4 to return both the NTSC and PAL display modes.
+This makes it possible to switch between the two without having to mess with the connector 'mode' property (poorly supported in userspace). There's also a vc4 module parameter added: ```vc4.tv_mode```.
 
-These are my notes for creating the image, done on a Pi4.
+Refs:
+https://learn.adafruit.com/introducing-the-raspberry-pi-zero/video-outputs
 
-Dependencies
-```
-sudo apt-get update
-sudo apt-get install -y systemd-container zerofree zip
-```
 
-Mount USB stick
-```
-sudo mkdir /media/usb
-sudo chown -R pi:pi /media/usb
-sudo mount /dev/sda1 /media/usb -o uid=pi,gid=pi
-mkdir /media/usb/rpi-image
+### Raspberry Pi 4
 
-```
+**Note:** Couldn't get this to work, it hangs during boot. Maybe the firmware needs updating.
 
-Unpack image and mount partitions
-```
-cd /media/usb/rpi-image
-cp ~/work/tmp/2020-02-13-raspbian-buster-lite.zip .
+**TODO:** Test composite out on a regular rpi OS with full KMS to make sure that it actually works.
 
-export IMAGE=2020-02-13-raspbian-buster-lite
-export GUD_IMAGE=$IMAGE-gud-v3
 
-unzip $IMAGE.zip
-mv $IMAGE.img $GUD_IMAGE.img
+Enable the composite connector by adding ```composite``` and setting ```enable_tvout``` in ```<boot>/config.txt```:
 
-#  # didn't give partitions under /dev/loop*
-#  pi@pi4:/media/usb/rpi-image $ sudo losetup --show -P -f $IMAGE.img
-#  /dev/loop0
-#  pi@pi4:/media/usb/rpi-image $ ls /dev/loop0*
-#  /dev/loop0
-
-#  # didn't give partitions under /dev/loop*
-#  sudo kpartx -sva $IMAGE.img
-#  add map loop0p1 (254:0): 0 524288 linear 7:0 8192
-#  add map loop0p2 (254:1): 0 3080192 linear 7:0 532480
-
-sudo partx -av $GUD_IMAGE.img
-
-sudo mkdir -p /mnt/raspbian
-sudo mount -v /dev/loop0p2 /mnt/raspbian
-sudo mount -v /dev/loop0p1 /mnt/raspbian/boot
-
+```diff
+ [pi4]
+-dtoverlay=vc4-kms-v3d-pi4,noaudio
++dtoverlay=vc4-kms-v3d-pi4,noaudio,composite
++enable_tvout=1
 ```
 
-Copy in kernel built on another machine
+Enabling the composite output disables all other outputs.
+
+Resources:
+
+- [Raspberry Pi 4-pole Audio/Video Jack](https://www.raspberrypi-spy.co.uk/2014/07/raspberry-pi-model-b-3-5mm-audiovideo-jack/)
+
+- https://github.com/b0xspread/rpi4-crt
+
+
+USB over IP
+-----------
+
+Enable by renaming ```<boot>/interfaces.disabled``` to ```<boot>/interfaces```.
+```/etc/interfaces``` is symlinked to this file. DHCP is used by default and the IP address is shown on the display.
+
+On the Raspberry Pi Zero W ```<boot>/wpa_supplicant``` needs to be filled in.
+
+On the client:
 ```
-sudo cp ~/work/tinydrm.gud.image/workdir/archive.tar.gz /mnt/raspbian/root/
+# Load kernel module if not builtin
+$ sudo modprobe vhci-hcd
+
+# Show available devices
+$ usbip list --remote gud-pi.local
+Exportable USB devices
+======================
+ - gud-pi.local
+usbip-vudc.0: OpenMoko, Inc. : unknown product (1d50:6150)
+           : /sys/devices/platform/usbip-vudc.0
+           : (Defined at Interface level) (00/00/00)
+
+# Attach
+$ sudo usbip attach -r gud-pi.local -b usbip-vudc.0
+
+# Show connections
+$ sudo usbip port
+Imported USB devices
+====================
+Port 00: <Port in Use> at High Speed(480Mbps)
+       OpenMoko, Inc. : unknown product (1d50:614d)
+       3-1 -> usbip://gud-pi.local:3240/usbip-vudc.0
+           -> remote bus/dev 000/000
+
+# Detach
+$ sudo usbip detach -p 0
 
 ```
 
-Fire up a container
-```
-sudo systemd-nspawn --directory=/mnt/raspbian
+### systemd service template
+
+/etc/systemd/system/usbip@.service
 
 ```
-
-Customise image
-```
-# Make room
-rm -rf /lib/modules/*
-
-# Install kernels
-mkdir rpi-build-archive
-tar zxvf archive.tar.gz -C rpi-build-archive
-UPDATE_SELF=0 SKIP_BACKUP=1 SKIP_REPODELETE=0 WANT_PI4=1 SKIP_DOWNLOAD=1 SKIP_WARNING=1 FW_REPOLOCAL=rpi-build-archive rpi-update
-rm archive.tar.gz
-
-# Enable ssh server
-touch /boot/ssh
-
-# Use mainline driver instead of dwc_otg
-echo "dtoverlay=dwc2" >> /boot/config.txt
-
-# Use kms driver on Zero
-sed /boot/config.txt -i -e "s/^#dtoverlay=vc4-fkms-v3d/dtoverlay=vc4-kms-v3d/g"
-
-# Set a hostname so I can easily ssh into it: pi-gud.local
-raspi-config nonint do_hostname "pi-gud"
-
-# Ensure stable DRM device number (we don't need v3d)
-echo "blacklist v3d" >> /etc/modprobe.d/raspi-blacklist.conf
-
-# Needed for composite gadget
-echo libcomposite >> /etc/modules
-
-# Gadget creation script (source in the next section)
-nano /usr/bin/display-gadget
-chmod +x /usr/bin/display-gadget
-
-# Current systemd is 241, this came in 242:
-# units: add usb-gadget target
-# https://github.com/systemd/systemd/commit/2c633a821eb81b1ce7fcca5e23bbbe41f44be77f.patch
-systemctl --version
-wget -O /lib/systemd/system/usb-gadget.target https://raw.githubusercontent.com/systemd/systemd/master/units/usb-gadget.target
-sed -i '/LABEL/iSUBSYSTEM=="udc", ACTION=="add", TAG+="systemd", ENV{SYSTEMD_WANTS}+="usb-gadget.target"' /lib/udev/rules.d/99-systemd.rules
-
-# systemd service
-nano /etc/systemd/system/usb-gadget.service
 [Unit]
-Description=Load Generic USB Display gadget
-Requires=sys-kernel-config.mount
-After=sys-kernel-config.mount
-
-[Service]
-ExecStart=/usr/bin/display-gadget start
-RemainAfterExit=yes
-ExecStop=/usr/bin/display-gadget stop
-Type=simple
-
-[Install]
-WantedBy=usb-gadget.target
-
-
-systemctl enable usb-gadget.service
-systemctl enable getty@ttyGS0.service
-
-
-# Enable read only filesystems
-# update-initramfs gave:
-# W: Couldn't identify type of root file system for fsck hook
-# Use a one time service to do it
-
-nano /etc/systemd/system/one-time-fs-ro.service
-[Unit]
-Description=Set fs read-only
-#ConditionFirstBoot=yes
+Description=usbip client %i
+After=network.target
 
 [Service]
 Type=oneshot
-ExecStart=/bin/systemctl disable one-time-fs-ro.service
-ExecStart=/usr/bin/raspi-config nonint enable_overlayfs
-ExecStart=/usr/bin/raspi-config nonint enable_bootro
-ExecStart=/sbin/reboot
+RemainAfterExit=yes
+ExecStartPre=-modprobe vhci-hcd
+ExecStart=usbip attach -r %i -b usbip-vudc.0
+ExecStop=/bin/sh -c "usbip detach -p $(usbip port | grep -B2 %i | grep '<Port in Use>' | sed -E 's/^Port ([0-9][0-9]).*/\\1/')"
 
 [Install]
 WantedBy=multi-user.target
 
+```
 
-systemctl enable one-time-fs-ro.service
-
-# fs is now ro:
-# https://fossies.org/linux/misc/ltsp-20.04.tar.gz/ltsp-20.04/ltsp/client/init/55-systemd.sh
-# Silence dmesg: Failed to open system journal: Operation not supported
-# Cap journal to 1M
-sed -e "s|[^[alpha]]*Storage=.*|Storage=volatile|" \
-    -e "s|[^[alpha]]*RuntimeMaxUse=.*|RuntimeMaxUse=1M|" \
-    -e "s|[^[alpha]]*ForwardToSyslog=.*|ForwardToSyslog=no|" \
-    -i "/etc/systemd/journald.conf"
-
-# pi@pi-gud:~ $ systemctl status dphys-swapfile.service
-#
-# Feb 13 16:10:38 pi-gud dphys-swapfile[437]: want /var/swap=100MByte, checking existing: keeping it
-# Feb 13 16:10:39 pi-gud dphys-swapfile[517]: swapon: /var/swap: swapon failed: Invalid argument
-# Feb 13 16:10:33 pi-gud systemd[1]: Starting dphys-swapfile - set up, mount/unmount, and delete a swap file...
-# Feb 13 16:10:34 pi-gud systemd[1]: dphys-swapfile.service: Main process exited, code=exited, status=255/EXCEPTION
-# Feb 13 16:10:34 pi-gud systemd[1]: dphys-swapfile.service: Failed with result 'exit-code'.
-# Feb 13 16:10:34 pi-gud systemd[1]: Failed to start dphys-swapfile - set up, mount/unmount, and delete a swap file.
-
-
-logout
+Start
+```
+$ sudo systemctl start usbip@gud-pi.local.service
 
 ```
 
-Unmount, shrink, zip
+ArchLinux has a package for this: [usbip-systemd](https://aur.archlinux.org/packages/usbip-systemd/)
+
+
+#### sshd
+
+If a file ```<boot>/ssh``` is present sshd is started having passwordless root login.
+
+
+Refs:
+- https://www.kernel.org/doc/readme/tools-usb-usbip-README
+- https://wiki.archlinux.org/index.php/USB/IP
+- https://derushadigital.com/other%20projects/2019/02/19/RPi-USBIP-ZWave.html
+
+
+Debug
+-----
+
+There are 3 debug consoles available:
+
+- UART on the GPIO header as is common on the Pi's. Enabled by default.
+
+- Serial console on the USB interface (ttyACM0). Enable by adding an empty file: ```<boot>/gadget_console```
+
+- Console on the HDMI display (tty1). Enable by removing ```quiet``` from ```<boot>/cmdline.txt```.
+
+Username is ```root```, no password.
+
+Make filesystem(s) writeable:
 ```
-sudo umount -v /mnt/raspbian/{boot,}
-
-sudo e2fsck -f /dev/loop0p2
-sudo zerofree -v /dev/loop0p2
-
-sudo partx -d /dev/loop0
-sudo losetup -d /dev/loop0
-
-zip $GUD_IMAGE.zip $GUD_IMAGE.img
-cp $GUD_IMAGE.zip ~/work/tmp/
-
-cd && sudo umount /media/usb
-
-```
-
-/usr/bin/display-gadget
-```
-#!/bin/bash
-
-cd /sys/kernel/config/usb_gadget
-
-if [ -z "$1" ]; then
-	echo "Missing start/stop argument"
-	exit 1
-
-elif [ "$1" = "start" ]; then
-	mkdir g1
-	cd g1
-
-	echo 0x1d50 > idVendor
-	echo 0x614d > idProduct
-
-	mkdir strings/0x409
-	#echo "XXX" > strings/0x409/manufacturer
-	echo "Pi Display Gadget" > strings/0x409/product
-
-	mkdir configs/c.1
-
-	# Serial
-	mkdir functions/acm.usb0
-
-	mkdir functions/gud_drm.0
-	echo 0 > functions/gud_drm.0/drm_dev
-
-	ln -s functions/acm.usb0/ configs/c.1/
-	ln -s functions/gud_drm.0/ configs/c.1/
-
-	echo $(ls /sys/class/udc | cut -f1 | head -n1) > UDC
-
-elif [ "$1" = "stop" ]; then
-	if [ -d "g1" ]; then
-		cd g1
-		echo > UDC 2> /dev/null
-		find configs/c.1/ -maxdepth 1 -type l -delete
-		rmdir configs/c.1
-		rmdir functions/*
-		rmdir strings/0x409
-		cd ..
-		rmdir g1
-	fi
-else
-	echo "Unknown argument ${1}"
-	exit 1
-fi
+# rw [boot|root]
 
 ```
+
+[modetest](https://gitlab.freedesktop.org/mesa/drm/blob/master/tests/modetest/modetest.c) can be used for local testing:
+```
+# modetest -M vc4 -s 32:1024x768@RG16
+
+```
+
+Display gadget startup script is located at: ```/etc/init.d/S70usbgadget```
+
+
+### USB debug console
+
+screen can be used to attach to the USB console from the host:
+```
+$ screen /dev/ttyACM0 115200
+```
+Kill session: ```Ctrl-A k```
+
+#### Prevent ModemManager from capturing/messing with /dev/ttyACM0 (on the host)
+
+One off, just stop it (or disable if not needed):
+```
+$ sudo systemctl stop ModemManager
+
+```
+
+
+USB Power
+---------
+
+A Raspberry Pi4 as a USB gadget will at least violate the USB spec unconfigured state when powering up.
+Does it really matter? I don't know.
+
+### USB 2.0: 7.3.2 Bus Timing/Electrical Characteristics
+
+Supply Current:
+
+| Parameter                      |  Min.  |  Max.  |
+| ------------------------------ | ------ | ------ |
+| High-power Hub Port (out)      | 500 mA |        |
+| Low-power Hub Port (out)       | 100 mA |        |
+| High-power Function (in)       |        | 500 mA |
+| Low-power Function (in)        |        | 100 mA |
+| Unconfigured Function/Hub (in) |        | 100 mA |
+
+### Raspberry Pi power specs
+
+Typical bare-board active current consumption:
+
+| Board                  | Current |
+| ---------------------- | ------- |
+| Raspberry Pi 4 Model B |  600mA  |
+| Raspberry Pi Zero W/WH |  150mA  |
+| Raspberry Pi Zero      |  120mA  |
+
+Refs:
+- [What is the power output of a USB port?](https://superuser.com/questions/690074/what-is-the-power-output-of-a-usb-port)
+- [USB 2.0 Specification](https://www.usb.org/document-library/usb-20-specification)
+- [Raspberry Pi power specs](https://www.raspberrypi.org/documentation/faqs/#pi-power-specs)
+- [External Power & simultaneously using USB-C port](https://www.raspberrypi.org/forums/viewtopic.php?f=91&t=289782)
+
+
+Issues
+------
+
+- USB controller driver (dwc2) doesn't handle timeouts. If the gadget hits one of the 10 second timeouts in the DRM subsystem (eg. missing vblank), it will not be able to recover (the host driver gives up after 5 seconds).
+
+- dwc2 doesn't report disconnects, but not important if power goes away as well... Ref: [usb/dwc2: Set correct state on gadget disconnect](https://github.com/raspberrypi/linux/pull/3151)
+
+- fbdev emulation doesn't work with a USB gadget that has 2 connectors supporting 1024x768 which is not in a disconnected state.
+It will try to clone the outputs something the USB protocol does not support.
+Ref: [drm_client_target_cloned()](https://elixir.bootlin.com/linux/latest/C/ident/drm_client_target_cloned)
+
+- nano hangs or crashes if long strings are pasted in
+
+- vc4 HDMI connection status is updated using polling every 10 seconds. This means that to ensure detection of a monitor swap, wait 10 seconds before plugging in. Pi Zero has a hpd-gpio (HotPlugDetect), but there's no interrupt handler.
+
+
+TODO/maybe
+----------
+
+- Stop the firmware from enabling HDMI output to prevent modeset flicker during boot.
+
+- Invert gud_flush led trigger on the Pi Zero making it double as a power led.
