@@ -5,13 +5,13 @@ USB to HDMI/SDTV/DSI/DPI display adapter.
 
 ### Version 4 of the patchset
 
-Submission: not yet submitted
+[[PATCH v4 0/3] Generic USB Display driver](https://lore.kernel.org/dri-devel/20210120170033.38468-1-noralf@tronnes.org/)
 
-The host driver patches are available here: https://github.com/notro/gud
+The host driver patches are also available here: https://github.com/notro/gud
 
 The gadget driver patches are available here: https://github.com/notro/gud/tree/master/buildroot/external/board/raspberrypi/linux-patches
 
-Branch with all patches applied to the Raspberry Pi repo: https://github.com/notro/linux/tree/rpi-5.10.7-gud-v4
+Branch with all patches applied to the downstream Raspberry Pi repo: https://github.com/notro/linux/tree/rpi-5.10.7-gud-v4
 
 
 Images
