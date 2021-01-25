@@ -1,6 +1,6 @@
 ```
 A while back I had the idea to turn a Raspberry Pi Zero into a $5
-USB to HDMI/SDTV/DSI/DPI display adapter.
+USB to HDMI/SDTV/DPI display adapter.
 ```
 
 ### Version 4 of the patchset
@@ -12,6 +12,20 @@ The host driver patches are also available here: https://github.com/notro/gud
 The gadget driver patches are available here: https://github.com/notro/gud/tree/master/buildroot/external/board/raspberrypi/linux-patches
 
 Branch with all patches applied to the downstream Raspberry Pi repo: https://github.com/notro/linux/tree/rpi-5.10.7-gud-v4
+
+There's a bug in *[PATCH v4 1/3] drm/uapi: Add USB connector type* that kicks in when DRM_MODE_CONNECTOR_USB is used. Fix:
+```diff
+diff --git a/drivers/gpu/drm/drm_connector.c b/drivers/gpu/drm/drm_connector.c
+index 98b6ec45ef967..7631f76e7f345 100644
+--- a/drivers/gpu/drm/drm_connector.c
++++ b/drivers/gpu/drm/drm_connector.c
+@@ -94,6 +94,7 @@ static struct drm_conn_prop_enum_list drm_connector_enum_list[] = {
+        { DRM_MODE_CONNECTOR_DPI, "DPI" },
+        { DRM_MODE_CONNECTOR_WRITEBACK, "Writeback" },
+        { DRM_MODE_CONNECTOR_SPI, "SPI" },
++       { DRM_MODE_CONNECTOR_USB, "USB" },
+ };
+```
 
 
 Images
@@ -84,8 +98,10 @@ Double buffering on all updates would require memcpy between buffers locally, ha
 Maybe a Pi4 could get away with it without loosing too much performance, but a Pi Zero would certainly not ([memory bandwidth](https://magpi.raspberrypi.org/articles/raspberry-pi-specs-benchmarks)).
 
 
-Microcontroller implementation
-------------------------------
+Microcontroller implementations
+-------------------------------
+
+- [LILYGO® TTGO T-Display-GD32](https://lore.kernel.org/dri-devel/20210124183838.GA1873250@demiurge.local/): https://github.com/hackerspace/libopencm3-gf32v-examples/commit/7ef51b31b9
 
 - STM32F769I-DISCO (not updated to v4 yet): https://github.com/notro/gud/tree/master/STM32F769I-DISCO
 
