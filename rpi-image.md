@@ -1,8 +1,8 @@
 Raspberry Pi images
 -------------------
 
-* Raspberry Pi Zero (W): [gud-raspberrypi0-0.04.zip](http://tronnes.org/downloads/gud-raspberrypi0-0.04.zip)
-* Raspberry Pi 4: [gud-raspberrypi4-0.04.zip](http://tronnes.org/downloads/gud-raspberrypi4-0.04.zip)
+* Raspberry Pi Zero (W): [gud-raspberrypi0-0.05.zip](http://tronnes.org/downloads/gud-raspberrypi0-0.05.zip)
+* Raspberry Pi 4: [gud-raspberrypi4-0.05.zip](http://tronnes.org/downloads/gud-raspberrypi4-0.05.zip)
 
 How to install: [Installing operating system images](https://www.raspberrypi.org/documentation/installation/installing-images/)
 
