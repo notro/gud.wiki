@@ -3,29 +3,15 @@ A while back I had the idea to turn a Raspberry Pi Zero into a $5
 USB to HDMI/SDTV/DPI display adapter.
 ```
 
-### Version 4 of the patchset
+### Version 5 of the patchset
 
-[[PATCH v4 0/3] Generic USB Display driver](https://lore.kernel.org/dri-devel/20210120170033.38468-1-noralf@tronnes.org/)
+[[PATCH v5 0/3] GUD USB Display driver](https://lore.kernel.org/dri-devel/20210212174609.58977-1-noralf@tronnes.org/T/#t)
 
 The host driver patches are also available here: https://github.com/notro/gud
 
 The gadget driver patches are available here: https://github.com/notro/gud/tree/master/buildroot/external/board/raspberrypi/linux-patches
 
-Branch with all patches applied to the downstream Raspberry Pi repo: https://github.com/notro/linux/tree/rpi-5.10.7-gud-v4
-
-There's a bug in *[PATCH v4 1/3] drm/uapi: Add USB connector type* that kicks in when DRM_MODE_CONNECTOR_USB is used. Fix:
-```diff
-diff --git a/drivers/gpu/drm/drm_connector.c b/drivers/gpu/drm/drm_connector.c
-index 98b6ec45ef967..7631f76e7f345 100644
---- a/drivers/gpu/drm/drm_connector.c
-+++ b/drivers/gpu/drm/drm_connector.c
-@@ -94,6 +94,7 @@ static struct drm_conn_prop_enum_list drm_connector_enum_list[] = {
-        { DRM_MODE_CONNECTOR_DPI, "DPI" },
-        { DRM_MODE_CONNECTOR_WRITEBACK, "Writeback" },
-        { DRM_MODE_CONNECTOR_SPI, "SPI" },
-+       { DRM_MODE_CONNECTOR_USB, "USB" },
- };
-```
+Branch with all patches applied to the downstream Raspberry Pi repo: https://github.com/notro/linux/tree/rpi-5.10.14-gud-v5
 
 
 Images
@@ -129,3 +115,4 @@ History
 
 - [[PATCH v3 0/6] Generic USB Display driver](https://lore.kernel.org/dri-devel/20200529175643.46094-1-noralf@tronnes.org/)
 
+- [[PATCH v4 0/3] Generic USB Display driver](https://lore.kernel.org/dri-devel/20210120170033.38468-1-noralf@tronnes.org/)
