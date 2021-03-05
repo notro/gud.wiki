@@ -20,6 +20,18 @@ Images
 There are USB device images for the Raspberry Pi: [rpi-image](wiki/rpi-image)
 
 
+Microcontroller implementations
+-------------------------------
+
+- [Raspberry Pi Pico](https://github.com/notro/gud/tree/master/gud-pico)
+
+- [LILYGO® TTGO T-Display-GD32](https://lore.kernel.org/dri-devel/20210124183838.GA1873250@demiurge.local/): https://github.com/hackerspace/libopencm3-gf32v-examples/commit/7ef51b31b9
+
+- STM32F769I-DISCO (not updated to v4 yet): https://github.com/notro/gud/tree/master/STM32F769I-DISCO
+
+- LibOpenCM3 (not updated to v4 yet): https://github.com/hackerspace/libopencm3-gf32v-examples/tree/lr/gd32v/examples/gd32v/f103/polos-alef/usb-display
+
+
 Performance
 -----------
 
@@ -82,16 +94,6 @@ Received updates are decompressed/copied into the framebuffer that's being scann
 Double buffering/page flipping could be used for full frames, but well behaving userspace doesn't send many of those, so very little impact.
 Double buffering on all updates would require memcpy between buffers locally, hampering performance.
 Maybe a Pi4 could get away with it without loosing too much performance, but a Pi Zero would certainly not ([memory bandwidth](https://magpi.raspberrypi.org/articles/raspberry-pi-specs-benchmarks)).
-
-
-Microcontroller implementations
--------------------------------
-
-- [LILYGO® TTGO T-Display-GD32](https://lore.kernel.org/dri-devel/20210124183838.GA1873250@demiurge.local/): https://github.com/hackerspace/libopencm3-gf32v-examples/commit/7ef51b31b9
-
-- STM32F769I-DISCO (not updated to v4 yet): https://github.com/notro/gud/tree/master/STM32F769I-DISCO
-
-- LibOpenCM3 (not updated to v4 yet): https://github.com/hackerspace/libopencm3-gf32v-examples/tree/lr/gd32v/examples/gd32v/f103/polos-alef/usb-display
 
 
 Misc
