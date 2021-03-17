@@ -1,7 +1,16 @@
+GUD USB Display
+===============
+
 ```
 A while back I had the idea to turn a Raspberry Pi Zero into a $5
 USB to HDMI/SDTV/DPI display adapter.
 ```
+
+GUD is an open USB display protocol.
+
+
+Drivers
+-------
 
 The host driver has been applied to [drm-misc-next](https://cgit.freedesktop.org/drm/drm-misc/tree/drivers/gpu/drm/gud) and will be available in Linux 5.13.
 
