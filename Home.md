@@ -5,13 +5,11 @@ USB to HDMI/SDTV/DPI display adapter.
 
 ### Version 7 of the patchset
 
-[[PATCH v7 0/3] GUD USB Display driver](https://lore.kernel.org/dri-devel/20210305163104.30756-1-noralf@tronnes.org/)
-
-The host driver patches are also available here: https://github.com/notro/gud
+The host driver has been applied to [drm-misc-next](https://cgit.freedesktop.org/drm/drm-misc/tree/drivers/gpu/drm/gud) and will be available in Linux 5.13.
 
 The gadget driver patches are available here: https://github.com/notro/gud/tree/master/buildroot/external/board/raspberrypi/linux-patches
 
-Branch with all patches applied to the downstream Raspberry Pi repo: https://github.com/notro/linux/tree/rpi-5.10.17-gud-v7
+Branch with all patches applied to the downstream Raspberry Pi repo: https://github.com/notro/linux/tree/rpi-5.10.17-gud-v8
 
 
 Images
@@ -122,3 +120,7 @@ History
 - [[PATCH v5 0/3] GUD USB Display driver](https://lore.kernel.org/dri-devel/20210212174609.58977-1-noralf@tronnes.org/)
 
 - [[PATCH v6 0/3] GUD USB Display driver](https://lore.kernel.org/dri-devel/20210219121702.50964-1-noralf@tronnes.org/)
+
+- [[PATCH v7 0/3] GUD USB Display driver](https://lore.kernel.org/dri-devel/20210305163104.30756-1-noralf@tronnes.org/)
+
+- [[PATCH v8 0/3] GUD USB Display driver](https://lore.kernel.org/dri-devel/20210313112545.37527-1-noralf@tronnes.org/)
