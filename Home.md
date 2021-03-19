@@ -12,7 +12,7 @@ GUD is an open USB display protocol.
 Drivers
 -------
 
-The host driver has been applied to [drm-misc-next](https://cgit.freedesktop.org/drm/drm-misc/tree/drivers/gpu/drm/gud) and will be available in Linux 5.13.
+The host driver is in [linux-next](https://git.kernel.org/pub/scm/linux/kernel/git/next/linux-next.git/tree/drivers/gpu/drm/gud) and will be present in Linux 5.13.
 
 The gadget driver patches are available here: https://github.com/notro/gud/tree/master/buildroot/external/board/raspberrypi/linux-patches
 
