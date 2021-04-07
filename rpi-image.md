@@ -117,6 +117,13 @@ $ sudo usbip detach -p 0
 
 ```
 
+If you get this see [possible solution](https://gist.github.com/notro/fe87eec1c23f7155df4124cf497db3c3)
+```
+libusbip: error: udev_device_get_sysattr_value failed
+usbip: error: open vhci_driver
+```
+
+
 ### systemd service template
 
 /etc/systemd/system/usbip@.service
