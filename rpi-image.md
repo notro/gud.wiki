@@ -250,6 +250,8 @@ Issues
 
 - USB controller driver (dwc2) doesn't handle timeouts. If the gadget hits one of the 10 second timeouts in the DRM subsystem (eg. missing vblank), it will not be able to recover (the host driver gives up after 5 seconds).
 
+- Running ```sudo lsusb -v -d 1d50:614d``` in a loop will eventually (10-15 attempts) run into a timeout when reading status: ```cannot read device status, Resource temporarily unavailable (11)```. This will lock up USB on the device probably due to the broken timeout handling. Don't know why it timeouts in the first place though. Restarting the USB gadget service gets it going again (S70usbgadget).
+
 - dwc2 doesn't report disconnects, but not important if power goes away as well... Ref: [usb/dwc2: Set correct state on gadget disconnect](https://github.com/raspberrypi/linux/pull/3151)
 
 - fbdev emulation doesn't work with a USB gadget that has 2 connectors supporting 1024x768 which is not in a disconnected state.
