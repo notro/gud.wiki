@@ -6,7 +6,17 @@ A while back I had the idea to turn a Raspberry Pi Zero into a $5
 USB to HDMI/SDTV/DPI display adapter.
 ```
 
-GUD is an open USB display protocol.
+GUD is an open [USB display protocol](https://elixir.bootlin.com/linux/v5.13-rc1/source/include/drm/gud.h).
+
+
+USB VID:PID
+-----------
+
+If you sell a display based on this protocol then you need to add your own PID:VID to the [host driver](https://elixir.bootlin.com/linux/v5.13-rc1/C/ident/gud_id_table). 
+
+[1d50:614d](https://github.com/openmoko/openmoko-usb-oui/pull/10) is reserved for the Linux gadget implementation. If you're unsure about the requirements for using this OpenMoko PID, ask on the PR: [openmoko-usb-oui/pull/10](https://github.com/openmoko/openmoko-usb-oui/pull/10).
+
+I have used 1d50:614d in other microcontroller implementations in this repo, but that is only to show how the protocol can be implemented in a microcontroller (I don't think anyone is bothered if you use 1d50:614d for your private projects).
 
 
 Drivers
