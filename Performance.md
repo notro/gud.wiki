@@ -1,3 +1,5 @@
+**Note: These numbers are wrong, they're not quite this good, I have to find a more precise way to measure this. I should have known something was wrong when Pi 4 and Pi Zero got nearly the same results...**
+
 Compression ratio and frames per second with format RGB565 ([tests/perf.py](https://github.com/notro/gud/blob/master/tests/perf.py))
 
 | Resolution | USB | No* |  x2 |  x4 |
