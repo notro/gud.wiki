@@ -1,0 +1,57 @@
+// REMEMBER this is asciidoc format
+
+
+== Measure throughput using perf.py
+
+https://github.com/notro/gud/blob/master/tests/perf.py[tests/perf.py] can be used to measure throughput.
+It drives the device directly, bypassing the host driver. This is because the host driver runs the flushing asynchronously, making it impossible to do direct measurement (it's possible to do it indirectly through usbmon). +
+It behaves like the host driver and lz4 compression is the same speed as the host driver.
+
+.perf.py runs these tests:
+- No compression
+- x0: Fully random image that will fail to compress into the max buffer size, so will fallback to no compression, so this takes the hit of first trying the compression.
+- x1: Random image with enough zeroes to compress into the same size as a no compress image.
+- x2,3,4,8,16: Fill image with zeroes until it compresses to the desired ratio.
+
+.Frames per second with format RGB565
+|===
+| Resolution | Board | No* |  x2 |  x4
+
+.3+| 1920x1080
+| Rock Pi 4         | 19 fps | 25 fps | 41 fps
+| Raspberry Pi 4    |  7 fps | 11 fps | 22 fps
+| Raspberry Pi Zero |  6 fps |  9 fps | 12 fps
+
+.3+| 1024x768
+| Rock Pi 4         | 49 fps | 61 fps | 60 fps
+| Raspberry Pi 4    | 18 fps | 29 fps | 63 fps
+| Raspberry Pi Zero | 16 fps | 24 fps | 34 fps
+
+.3+| 800x600
+| Rock Pi 4         | 60 fps | 61 fps | 61 fps
+| Raspberry Pi 4    | 29 fps | 48 fps | 99 fps
+| Raspberry Pi Zero | 27 fps | 39 fps | 55 fps
+
+.3+| 640x480
+| Rock Pi 4         | n/a | n/a | n/a
+| Raspberry Pi 4    | 50 fps | 79 fps | 148 fps
+| Raspberry Pi Zero | 45 fps | 63 fps | 85 fps
+
+
+| 320x240
+| Raspberry Pi Pico | 6 fps | 9 fps | 15 fps
+
+| 240x135
+| Raspberry Pi Pico | 14 fps | 23 fps | 37 fps
+
+|===
+
+(* No compression)
+
+
+.perf.py results
+- https://gist.github.com/notro/80cd3687deb1cded7e068e06a1da33ab[Rock Pi 4 (USB3)]
+- https://gist.github.com/notro/a0f46bf7425d05ca6217a97e9b112336[Raspberry Pi 4 (USB2)]
+- https://gist.github.com/notro/9225e4c091fc9cd9fc41d74c341ac0f2[Raspberry Pi Zero (USB2)]
+- https://gist.github.com/notro/c90520c4882269b936ee1d8bc5c9b2cf[Raspberry Pico 320x240 (USB1.1)]
+- https://gist.github.com/notro/a0a2311f674626b57e7253b9b1ec5858[Raspberry Pico 240x135 (USB1.1)]
