@@ -1,5 +1,8 @@
 // REMEMBER this is asciidoc format
 
+= Performance
+:toc: 
+
 
 == Measure throughput using perf.py
 
