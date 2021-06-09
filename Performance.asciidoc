@@ -3,6 +3,41 @@
 = Performance
 :toc: 
 
+== Performance factors
+
+There are several factors that affect performance:
+
+Display resolution:: 1920x1080 = 2025k pixels, 800x600 = 468k pixels
+Pixel format::       XRGB8888 has a framebuffer twice the size of RGB565
+USB speed::          3.0 = 5Gbps, 2.0 = 480Mbps, 1.1 = 12Mbps
+Compression::        lz4 works very well for desktop application use, not so good for showing fullscreen movies.
+CPU speed::          Mainly affects decompression
+RAM speed::          the received buffer is memcpy'ed into the framebuffer
+Buffer size::        If the work/decompression buffer on the host or device is smaller than the framebuffer, the transfer is split up possibly slowing down the transfer.
+Partial update::     If the graphics application is smart, it will tell the kernel which part of the framebuffer that has been updated often resulting in a (much) smaller USB transfer.
+
+.Compare hardware factors
+|===
+| Board             | USB | CPU speed   | RAM speed
+
+| Rock Pi 4         | 3.0 | 1.8/1.4 GHz | LPDDR4-3200
+| Raspberry Pi 4    | 2.0 | 1.5 GHz     | LPDDR4-3200
+| Raspberry Pi Zero | 2.0 | 1.0 GHz     | LPDDR2-450
+
+|===
+
+Average compression ratio is available in debugfs (this is after showing Big Buck Bunny in HD):
+
+----
+
+pi@pi4:~ $ sudo cat /sys/kernel/debug/dri/0/stats
+Max buffer size: 8.00 MiB
+Number of errors:  0
+Compression:       lz4
+Compression ratio: 2.5
+
+----
+
 
 == Measure throughput using perf.py
 
