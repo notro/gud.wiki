@@ -60,6 +60,51 @@ It behaves like the host driver and lz4 compression is the same speed as the hos
 - https://gist.github.com/notro/a0a2311f674626b57e7253b9b1ec5858[Raspberry Pico 240x135 (USB1.1)]
 
 
+== SPI panels on Raspberry Pi
+
+If the SPI display ends up as a DRM minor other than zero, override which one GUD uses in /boot/cmdline.txt: `drm_dev=1`
+
+.Frames per second with format RGB565
+|===
+| Resolution | Board |  SPI speed |   No*  |   x2   |  x4    |  Max*
+
+.2+| 320x240
+| Raspberry Pi 4     |  62.5 MHz  | 43 fps | 43 fps | 43 fps | 50 fps
+| Raspberry Pi Zero  |  66.6 MHz  | 25 fps | 24 fps | 24 fps | 54 fps
+
+.2+| 320x480
+| Raspberry Pi 4     |  62.5 MHz  | 20 fps | 21 fps | 20 fps | 25 fps
+| Raspberry Pi Zero  |  66.6 MHz  | 12 fps | 12 fps | 12 fps | 27 fps
+
+|===
+
+(No* compression) +
+(Max* Theoretical maximum if we could continously push only the pixel data from a static buffer and SPI was the only limiting factor)
+
+*Why does the Zero only get half the speed?* This doesn't make sense, almost all time should be taken by the SPI bus transfer.
+Running `modetest` on the device itself and thus driving the display directly shows that GUD is not to blame:
+
+.Frames per second with format RGB565 using modetest
+|===
+| Resolution | Board | freq
+
+.2+| 320x240
+| Raspberry Pi 4    | 42 Hz
+| Raspberry Pi Zero | 25 Hz
+
+.2+| 320x480
+| Raspberry Pi 4    | 21 Hz
+| Raspberry Pi Zero | 13 Hz
+
+|===
+
+.perf.py and modetest results
+- https://gist.github.com/notro/1fbd5df09c71261d0d7773a755ac9ee8[Raspberry Pi 4]
+- https://gist.github.com/notro/4d94256ac1f9f482995d96230a318a5c[Raspberry Pi Zero]
+
+I have tried to track down what's going on here, but gave up (https://gist.github.com/notro/bddbb1c39fc1c1bc519d20c2bf373cd4[details]). I haven't got a SPI analyzer so I can't see what actually happens on the bus. TODO: check using a stock Raspberry Pi OS.
+
+
 == Maximum theoretical USB bulk throughput
 
 - USB 3.0: 500 MB/s (TODO: find formula)
