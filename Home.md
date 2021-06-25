@@ -32,7 +32,7 @@ Branch with all patches applied to the downstream Raspberry Pi repo: https://git
 Images
 ------
 
-There are USB device images for the Raspberry Pi: [rpi-image](wiki/rpi-image)
+There are USB device images for the [Raspberry Pi](https://github.com/notro/gud/wiki/Raspberry-Pi)
 
 
 Microcontroller implementations
