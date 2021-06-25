@@ -7,6 +7,11 @@ List of GUD Gadget open source implementations apart from the https://github.com
 Source: https://github.com/notro/gud/tree/master/gud-pico
 
 
+== Android
+
+It would have been really cool to see old tablets and phones reused as GUD touch displays!
+
+
 == Implementations not updated to the final protocol
 
 - https://github.com/hackerspace/libopencm3-gf32v-examples/commit/7ef51b31b9[LILYGO® TTGO T-Display-GD32] (https://lore.kernel.org/dri-devel/20210124183838.GA1873250@demiurge.local/[announcement])
