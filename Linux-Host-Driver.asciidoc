@@ -38,5 +38,7 @@ The driver provides fbdev support through the https://elixir.bootlin.com/linux/l
 
 == Other issues
 
-systemd or GNOME/mutter does not close the DRM file descriptor when the device is unplugged. This results in buffers not being freed.
+- systemd or GNOME/mutter does not close the DRM file descriptor when the device is unplugged. This results in buffers not being freed.
 A solution is in the pipeline: https://lore.kernel.org/dri-devel/20210329180120.27380-1-noralf@tronnes.org/[&#91;PATCH 1/2&#93; drm/gud: Free buffers on device removal]
+
+- The Pi4 has two hdmi ports and I was asked if the driver supports driving both at the same time, and I've concluded that it would be too much work to implement at this point. It is possible to extend the protocol and implement it later.
