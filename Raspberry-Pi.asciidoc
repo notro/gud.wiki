@@ -87,6 +87,26 @@ Enabling the composite output disables all other outputs.
 - https://github.com/b0xspread/rpi4-crt
 
 
+== Official Raspberry Pi Touch Display
+
+The touchscreen doesn't work with the regular KMS driver so the firmware KMS version must be used.
+When a input touch device is detected https://github.com/notro/gud/tree/master/buildroot/external/package/hidg-touch[/usr/bin/hidg-touch] is started to create a bridge between the touch device and the HID gadget providing touch support on the host.
+
+./boot/config.txt
+----
+[pi4]
+#dtoverlay=vc4-kms-v3d-pi4,noaudio
+dtoverlay=vc4-fkms-v3d-pi4
+----
+
+If it doesn't work, enable splash to see if anything shows up on the display:
+
+./boot/config.txt
+----
+#disable_splash=1
+----
+
+
 == USB over IP
 
 Enable by renaming `/boot/interfaces.pi[0|4]` to `/boot/interfaces`.
