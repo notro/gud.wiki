@@ -1,3 +1,26 @@
 // REMEMBER this is asciidoc format
 
 The Linux host driver is available in mainline since v5.13: https://elixir.bootlin.com/linux/v5.13-rc1/source/drivers/gpu/drm/gud[drivers/gpu/drm/gud]
+
+== Asynchronous flushing
+
+When the host driver receives a notification that the framebuffer has changed (https://www.kernel.org/doc/html/latest/gpu/drm-kms.html#fb-damage-clips[FB_DAMAGE_CLIPS] or https://www.kernel.org/doc/html/latest/gpu/drm-kms.html#c.drm_atomic_helper_dirtyfb[DRM_IOCTL_MODE_DIRTYFB]) it stores the info about which area that has changed, wakes up a kernel thread, and notifies the caller that the flush has happened.
+
+The kernel thread copies the changed area from the framebuffer into a temporary buffer, compresses it if supported and then sends the buffer to the device.
+
+This means that userspace doesn't know when the update has happened, to userspace it looks like the GUD device is blazingly fast.
+
+The reason for doing it like that is because some/most Desktop Environments runs all displays in the same rendering loop and the slowest one sets the pace. This would really hamper performance on that 60/120Hz primary display (https://blogs.gnome.org/shell-dev/2020/07/02/splitting-up-the-frame-clock/[GNOME fixed this in 3.38]).
+
+We should really have a kernel module parameter to control this to save on power where GUD is the only display or the DE is smart. It would also be useful for running visual tests through the host driver.
+
+
+== Split transfers
+
+If the gadget sets `max_buffer_size` and an update exceeds that, the update is split up in order to fit the device buffer.
+A device which supports lz4 decompression and has very little memory might do that.
+
+The host might also trigger a split because it couldn't allocate a big enough compression buffer (https://lore.kernel.org/dri-devel/20210329180120.27380-2-noralf@tronnes.org/[patch]).
+
+A split transfer will most likely cause tearing since there will be a delay between the partial transfers.
+When showing a movie this causes a constant tearing line where the split is.
