@@ -1,0 +1,41 @@
+// REMEMBER this is asciidoc format
+
+GUD USB Display
+===============
+
+```
+A while back I had the idea to turn a Raspberry Pi Zero into a $5
+USB to HDMI/SDTV/DPI display adapter.
+```
+
+GUD is an open https://elixir.bootlin.com/linux/v5.13-rc1/source/include/drm/gud.h[USB display protocol].
+
+A video to show how it performs with a Raspberry Pi Gadget: https://youtu.be/AhGZWwUm8JU
+
+
+Images
+------
+
+There are USB gadget images for the https://github.com/notro/gud/wiki/Raspberry-Pi[Raspberry Pi]
+
+
+USB VID:PID
+-----------
+
+If you sell a display based on this protocol then you need to add your own PID:VID to the https://elixir.bootlin.com/linux/v5.13-rc1/C/ident/gud_id_table[host driver]. 
+
+https://github.com/openmoko/openmoko-usb-oui/pull/10[1d50:614d] is reserved for the Linux gadget implementation. If you're unsure about the requirements for using this OpenMoko PID, ask on the PR: https://github.com/openmoko/openmoko-usb-oui/pull/10[openmoko-usb-oui/pull/10].
+
+I have used 1d50:614d in other microcontroller implementations in this repo, but that is only to show how the protocol can be implemented in a microcontroller (I don't think anyone is bothered if you use 1d50:614d for your private projects).
+
+.Ways to get a VID:PID
+
+1. https://www.usb.org/getting-vendor-id[Become a member] of the USB-IF and get a VID. The annual membership fee is US$5,000.
+
+2. https://www.usb.org/getting-vendor-id[Buy a VID] from USB-IF, the fee for this purchase is US$6,000.
+
+2. Some companies are known to provide their microcontroller customers with a PID from their VID
+
+3. Buy a https://www.mcselec.com/index.php?page=shop.product_details&flypage=shop.flypage&product_id=92&option=com_phpshop&Itemid=4[USB Product ID] for EUR 18.09
+
+
