@@ -8,6 +8,8 @@ USB to HDMI/SDTV/DPI display adapter.
 
 GUD is an open [USB display protocol](https://elixir.bootlin.com/linux/v5.13-rc1/source/include/drm/gud.h).
 
+A video to show how it performs with a Raspberry Pi Gadget: https://youtu.be/AhGZWwUm8JU
+
 
 USB VID:PID
 -----------
@@ -23,70 +25,6 @@ Images
 ------
 
 There are USB device images for the [Raspberry Pi](https://github.com/notro/gud/wiki/Raspberry-Pi)
-
-
-Performance
------------
-
-The one thing that decides how useful this all is, is how smooth an experience it gives.
-My hope was that it should not be noticeably laggy with ordinary office use on 1920x1080@RG16.
-I'm pleased to see that it's also possible to watch youtube movies, although not in fullscreen.
-
-
-Some of the main factors that affects performance:
-
-- Display resolution
-
-- Userspace providing damage reports ([FB_DAMAGE_CLIPS](https://www.kernel.org/doc/html/latest/gpu/drm-kms.html#fb-damage-clips) or [DRM_IOCTL_MODE_DIRTYFB](https://www.kernel.org/doc/html/latest/gpu/drm-kms.html#c.drm_atomic_helper_dirtyfb))
-
-- Color depth ([DRM_CAP_DUMB_PREFERRED_DEPTH](https://elixir.bootlin.com/linux/latest/ident/DRM_CAP_DUMB_PREFERRED_DEPTH) = 16 if RGB565)
-
-- How well the frames compress ([lz4](https://github.com/lz4/lz4))
-
-- USB2 vs. USB3
-
-- Gadget device memory bandwidth, CPU power for decompression
-
-- (Big endian hosts will have to do byte swapping on the frames)
-
-
-I've tested these:
-
-- xorg-server on Pi4. This was nice and smooth since it uses DRM_IOCTL_MODE_DIRTYFB and honours DRM_CAP_DUMB_PREFERRED_DEPTH.
-
-- Ubuntu 20.04 GNOME (Wayland, X didn't work) on x86. This was useable, but not so good for movies.
-GNOME (mutter) doesn't look at DRM_CAP_DUMB_PREFERRED_DEPTH and doesn't set FB_DAMAGE_CLIPS on the pageflips.
-
-
-I've made a short video to show what it looks like: https://youtu.be/AhGZWwUm8JU
-
-
-Tearing
--------
-
-One main factor for tearing is the size of the transfer buffer. The device announces how much it can receive (and decompress) in one transfer.
-The host tries to kmalloc a buffer of this size and keeps cutting it in half until it succeeds.
-The maximum size for this buffer is 4MB by default ([KMALLOC_MAX_SIZE](https://elixir.bootlin.com/linux/latest/ident/KMALLOC_MAX_SIZE)). 1920x1080@RG16 fits in 4MB.
-If the update doesn't fit in this buffer (uncompressed), it will split it into multiple updates.
-When showing a movie this causes a constant tearing line where the split is.
-
-Solutions:
-
-1. Increase CONFIG_FORCE_MAX_ZONEORDER (KMALLOC_MAX_SIZE), but it has to be done on both the host and the device
-(distros probably don't want to increase this just for a usb driver).
-I tried using a scatter/gather buffer ([usb_sg_init](https://elixir.bootlin.com/linux/latest/ident/usb_sg_init)) in the host to work around KMALLOC_MAX_SIZE, but that gave me bounce buffers ([swiotlb](https://elixir.bootlin.com/linux/latest/source/kernel/dma/swiotlb.c)) on Pi4 (and: swiotlb buffer is full).
-
-2. Change the protocol and let the device know that a split frame is coming so it can decompress each part into a temporary buffer and then apply it in one go.
-
-3. The lz4 library in the kernel has only support for the block format, not the [LZ4 Frame format](https://github.com/lz4/lz4/blob/dev/doc/lz4_Frame_format.md).
-Maybe that could have helped, I don't know, I'm a noob here.
-
-Device side tearing
-
-Received updates are decompressed/copied into the framebuffer that's being scanned out, so tearing is possible.
-Double buffering/page flipping could be used for full frames, but well behaving userspace doesn't send many of those, so very little impact.
-Double buffering on all updates would require memcpy between buffers locally, hampering performance.
-Maybe a Pi4 could get away with it without loosing too much performance, but a Pi Zero would certainly not ([memory bandwidth](https://magpi.raspberrypi.org/articles/raspberry-pi-specs-benchmarks)).
 
 
 Misc
