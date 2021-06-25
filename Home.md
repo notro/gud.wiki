@@ -99,23 +99,3 @@ and I've concluded that it would be too much work to implement at this point.
 It is possible to extend the protocol and implement it later.
 
 I have used a Pi4 as the gadget device during development since it has much better memory bandwith ([4000 vs 200 MBps](https://magpi.raspberrypi.org/articles/raspberry-pi-specs-benchmarks)) and CPU than the Pi Zero. They both have the same gadget controller (dwc2).
-
-
-History
--------
-
-- [[PATCH 00/10] Generic USB Display driver](https://lore.kernel.org/dri-devel/20200429124830.27475-1-noralf@tronnes.org/)
-
-- [[PATCH v2 00/10] Generic USB Display driver](https://lore.kernel.org/dri-devel/20200509141619.32970-1-noralf@tronnes.org/)
-
-- [[PATCH v3 0/6] Generic USB Display driver](https://lore.kernel.org/dri-devel/20200529175643.46094-1-noralf@tronnes.org/)
-
-- [[PATCH v4 0/3] Generic USB Display driver](https://lore.kernel.org/dri-devel/20210120170033.38468-1-noralf@tronnes.org/)
-
-- [[PATCH v5 0/3] GUD USB Display driver](https://lore.kernel.org/dri-devel/20210212174609.58977-1-noralf@tronnes.org/)
-
-- [[PATCH v6 0/3] GUD USB Display driver](https://lore.kernel.org/dri-devel/20210219121702.50964-1-noralf@tronnes.org/)
-
-- [[PATCH v7 0/3] GUD USB Display driver](https://lore.kernel.org/dri-devel/20210305163104.30756-1-noralf@tronnes.org/)
-
-- [[PATCH v8 0/3] GUD USB Display driver](https://lore.kernel.org/dri-devel/20210313112545.37527-1-noralf@tronnes.org/)
