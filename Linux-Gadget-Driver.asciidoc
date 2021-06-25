@@ -24,3 +24,9 @@ Description:
 		formats - Byte string of GUD_PIXEL_FORMAT_* values to include.
 		connectors - 32-bit mask of connectors to include.
 ----
+
+== Flushing
+
+When the gadget driver receives an update, it will wait if the previous update hasn't finished yet.
+Then it will decompress the buffer and memcpy it directly into the framebuffer that is being scanned out.
+If the DRM device requires a manual framebuffer flush, a kernel thread is woken up to handle this so this doesn't hold up the next update (SPI displays with onboard memory benefits form this).
