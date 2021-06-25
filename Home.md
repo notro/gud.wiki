@@ -19,32 +19,10 @@ If you sell a display based on this protocol then you need to add your own PID:V
 I have used 1d50:614d in other microcontroller implementations in this repo, but that is only to show how the protocol can be implemented in a microcontroller (I don't think anyone is bothered if you use 1d50:614d for your private projects).
 
 
-Drivers
--------
-
-The host driver is in [linux-next](https://git.kernel.org/pub/scm/linux/kernel/git/next/linux-next.git/tree/drivers/gpu/drm/gud) and will be present in Linux 5.13.
-
-The gadget driver patches are available here: https://github.com/notro/gud/tree/master/buildroot/external/board/raspberrypi/linux-patches
-
-Branch with all patches applied to the downstream Raspberry Pi repo: https://github.com/notro/linux/tree/rpi-5.10.17-gud-v8
-
-
 Images
 ------
 
 There are USB device images for the [Raspberry Pi](https://github.com/notro/gud/wiki/Raspberry-Pi)
-
-
-Microcontroller implementations
--------------------------------
-
-- [Raspberry Pi Pico](https://github.com/notro/gud/tree/master/gud-pico)
-
-- [LILYGO® TTGO T-Display-GD32](https://lore.kernel.org/dri-devel/20210124183838.GA1873250@demiurge.local/): https://github.com/hackerspace/libopencm3-gf32v-examples/commit/7ef51b31b9
-
-- STM32F769I-DISCO (not updated to v4 yet): https://github.com/notro/gud/tree/master/STM32F769I-DISCO
-
-- LibOpenCM3 (not updated to v4 yet): https://github.com/hackerspace/libopencm3-gf32v-examples/tree/lr/gd32v/examples/gd32v/f103/polos-alef/usb-display
 
 
 Performance
