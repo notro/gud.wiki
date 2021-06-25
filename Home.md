@@ -25,15 +25,3 @@ Images
 ------
 
 There are USB device images for the [Raspberry Pi](https://github.com/notro/gud/wiki/Raspberry-Pi)
-
-
-Misc
-----
-
-One use case for these drivers is reusing old tablets and cell phones as USB displays.
-
-The Pi4 has two hdmi ports and I was asked if the driver supports that,
-and I've concluded that it would be too much work to implement at this point.
-It is possible to extend the protocol and implement it later.
-
-I have used a Pi4 as the gadget device during development since it has much better memory bandwith ([4000 vs 200 MBps](https://magpi.raspberrypi.org/articles/raspberry-pi-specs-benchmarks)) and CPU than the Pi Zero. They both have the same gadget controller (dwc2).
