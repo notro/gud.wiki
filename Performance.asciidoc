@@ -159,7 +159,7 @@ Device:
 ----
 
 ## Stop the display gadget
-# /etc/init.d/S70usbgadget stop
+# /etc/init.d/S70gud stop
 
 ## Start the source/sink USB gadget function configured like the g_zero legacy gadget (but only source/sink)
 # g_zero start
