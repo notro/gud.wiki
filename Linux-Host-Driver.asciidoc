@@ -24,3 +24,19 @@ The host might also trigger a split because it couldn't allocate a big enough co
 
 A split transfer will most likely cause tearing since there will be a delay between the partial transfers.
 When showing a movie this causes a constant tearing line where the split is.
+
+
+== XRGB8888 emulation
+
+If the gadget does not support XRGB8888 or ARGB8888 the driver will advertise XRGB8888 and convert to a device format. This is because some userspace only supports this format.
+
+
+== fbdev emulation
+
+The driver provides fbdev support through the https://elixir.bootlin.com/linux/latest/source/drivers/gpu/drm/drm_fb_helper.c[DRM fbdev emulation layer]. Going through fbdev incurs the overhead of an extra buffer copy.
+
+
+== Other issues
+
+systemd or GNOME/mutter does not close the DRM file descriptor when the device is unplugged. This results in buffers not being freed.
+A solution is in the pipeline: https://lore.kernel.org/dri-devel/20210329180120.27380-1-noralf@tronnes.org/[&#91;PATCH 1/2&#93; drm/gud: Free buffers on device removal]
