@@ -11,6 +11,20 @@ Get the strings as well (this can cause the device to lock up...):
 
  $ sudo lsusb -v -d 1d50:614d
 
+Get the strings from the kernel (cached):
+----
+$ sudo cat /sys/kernel/debug/usb/devices
+
+T:  Bus=01 Lev=02 Prnt=02 Port=03 Cnt=02 Dev#=  5 Spd=480  MxCh= 0
+D:  Ver= 2.00 Cls=00(>ifc ) Sub=00 Prot=00 MxPS=64 #Cfgs=  1
+P:  Vendor=1d50 ProdID=614d Rev= 1.00
+S:  Manufacturer=Raspberry Pi
+S:  Product=Raspberry Pi Zero Display Gadget
+S:  SerialNumber=00000000f239041b
+C:* #Ifs= 1 Cfg#= 1 Atr=80 MxPwr=120mA
+I:* If#= 0 Alt= 0 #EPs= 1 Cls=ff(vend.) Sub=00 Prot=00 Driver=gud
+E:  Ad=01(O) Atr=02(Bulk) MxPS= 512 Ivl=0ms
+----
 
 == Statistics
 
