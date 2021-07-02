@@ -26,8 +26,6 @@ If you sell a display based on this protocol then you need to add your own PID:V
 
 https://github.com/openmoko/openmoko-usb-oui/pull/10[1d50:614d] is reserved for the Linux gadget implementation. If you're unsure about the requirements for using this OpenMoko PID, ask on the PR: https://github.com/openmoko/openmoko-usb-oui/pull/10[openmoko-usb-oui/pull/10].
 
-I have used 1d50:614d in other microcontroller implementations in this repo, but that is only to show how the protocol can be implemented in a microcontroller (I don't think anyone is bothered if you use 1d50:614d for your private projects).
-
 .Ways to get a VID:PID
 
 1. https://www.usb.org/getting-vendor-id[Become a member] of the USB-IF and get a VID. The annual membership fee is US$5,000.
