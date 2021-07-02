@@ -4,7 +4,7 @@ List of GUD Gadget open source implementations apart from the https://github.com
 
 == Raspberry Pi Pico
 
-Source: https://github.com/notro/gud/tree/master/gud-pico
+Source: https://github.com/notro/gud-pico
 
 
 == Android
