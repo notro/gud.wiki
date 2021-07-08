@@ -19,7 +19,7 @@ Linux v5.15 will get a module parameter `async_flush` that can control this beha
 If the gadget sets `max_buffer_size` and an update exceeds that, the update is split up in order to fit the device buffer.
 A device which supports lz4 decompression and has very little memory might do that.
 
-The host might also trigger a split because it couldn't allocate a big enough compression buffer (https://lore.kernel.org/dri-devel/20210329180120.27380-2-noralf@tronnes.org/[patch]).
+The host might also trigger a split because it couldn't allocate a big enough compression buffer (will be fixed in Linux v5.15: https://cgit.freedesktop.org/drm/drm-misc/commit/?id=2eecd93b743b5611cd3654698794b4d0cefdc9ee[drm/gud: Use scatter-gather USB bulk transfer]).
 
 A split transfer will most likely cause tearing since there will be a delay between the partial transfers.
 When showing a movie this causes a constant tearing line where the split is.
