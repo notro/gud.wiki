@@ -1,6 +1,10 @@
 // REMEMBER this is asciidoc format
 
-The Linux host driver is available in mainline since v5.13: https://elixir.bootlin.com/linux/v5.13-rc1/source/drivers/gpu/drm/gud[drivers/gpu/drm/gud]
+The Linux host driver is available in mainline since v5.13: https://elixir.bootlin.com/linux/latest/source/drivers/gpu/drm/gud[drivers/gpu/drm/gud]
+
+It's been backported to 5.10 in the downstream Raspberry Pi repo: https://github.com/raspberrypi/linux/pull/4463.
+
+Development tree: https://cgit.freedesktop.org/drm/drm-misc/tree/drivers/gpu/drm/gud
 
 == Asynchronous flushing
 
@@ -27,7 +31,20 @@ When showing a movie this causes a constant tearing line where the split is.
 
 == XRGB8888 emulation
 
-If the gadget does not support XRGB8888 or ARGB8888 the driver will advertise XRGB8888 and convert to a device format. This is because some userspace only supports this format.
+If the gadget does not support XRGB8888 the driver will advertise XRGB8888 and convert to the first format the device returns. This is because some userspace only supports this format.
+
+
+== DRM Properties
+
+The GUD protocol supports several DRM connector properties and one plane property (rotation).
+The downside is that these properties are poorly supported in userspace applications and libraries.
+
+The connector margin properties and rotation can be set on the https://www.kernel.org/doc/html/latest/fb/modedb.html[kernel commandline].
+
+
+== Backlight
+
+The https://elixir.bootlin.com/linux/latest/C/ident/GUD_PROPERTY_BACKLIGHT_BRIGHTNESS[GUD_PROPERTY_BACKLIGHT_BRIGHTNESS] protocol property is presented to userspace as a backlight device.
 
 
 == fbdev emulation
@@ -38,6 +55,6 @@ The driver provides fbdev support through the https://elixir.bootlin.com/linux/l
 == Other issues
 
 - systemd or GNOME/mutter does not close the DRM file descriptor when the device is unplugged. This results in buffers not being freed.
-A solution is in the pipeline: https://lore.kernel.org/dri-devel/20210329180120.27380-1-noralf@tronnes.org/[&#91;PATCH 1/2&#93; drm/gud: Free buffers on device removal]
+This will be fixed in Linux v5.15: https://cgit.freedesktop.org/drm/drm-misc/commit/drivers/gpu/drm/gud?id=f8ac863b6a93863334cefb94285daaa6617381b5[drm/gud: Free buffers on device removal]
 
 - The Pi4 has two hdmi ports and I was asked if the driver supports driving both at the same time, and I've concluded that it would be too much work to implement at this point. It is possible to extend the protocol and implement it later.
