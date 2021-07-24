@@ -1,0 +1,30 @@
+// REMEMBER this is asciidoc format
+
+== Use from the command line
+
+=== Video player
+
+https://github.com/mpv-player/mpv[mpv] is able to output to a https://mpv.io/manual/master/#video-output-drivers-drm[DRM] device directly.
+
+    mpv --vo=drm --drm-connector=0.HDMI-A-1 movie.mp4
+
+This Pull request is necessary for USB connector type devices: https://github.com/mpv-player/mpv/pull/8989[drm_common: support USB connector type]
+
+
+=== Python lowlevel
+
+https://github.com/tomba/kmsxx[kmsxx] has Python bindings and can be used to do lowlevel DRM operations. See https://github.com/notro/gud/tree/master/tests[gud/tests/] for examples.
+
+
+== Desktop Environment
+
+=== Prevent DE from grabbing the display
+
+It's not possible to ignore or block a udev event (https://classicforum.manjaro.org/index.php?topic=15275.0[ref]).
+
+==== GNOME
+
+Support for letting GNOME ignore displays has just been added: https://gitlab.gnome.org/GNOME/mutter/-/commit/8989c42d407436aa8f1976c17de22b73ed6a6caa[backend/native: Add udev rule to ignore vkms devices]
+
+    DRIVER=="gud", SUBSYSTEM=="USB", TAG+="mutter-device-ignore"
+
