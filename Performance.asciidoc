@@ -43,9 +43,10 @@ Compression ratio: 2.5
 
 == Measure throughput using perf-direct.py and perf-kms.py
 
-https://github.com/notro/gud/blob/master/tests/perf-direct.py[tests/perf-direct.py] and https://github.com/notro/gud/blob/master/tests/perf-kms.py[tests/perf-kms.py] can be used to measure throughput.
-It drives the device directly, bypassing the host driver. This is because the host driver runs the flushing asynchronously, making it impossible to do direct measurement (it's possible to do it indirectly through usbmon). +
-It behaves like the host driver and lz4 compression is the same speed as the host driver.
+There are 2 scripts that can be used to measure performance, one drives the device directly using libusb, the other goes through the host driver.
+
+- https://github.com/notro/gud/blob/master/tests/perf-direct.py[tests/perf-direct.py] 
+- https://github.com/notro/gud/blob/master/tests/perf-kms.py[tests/perf-kms.py] (requires the async_flush parameter added in Linux v5.15)
 
 .perf-direct.py runs these tests:
 - No compression
