@@ -1,7 +1,6 @@
 // REMEMBER this is asciidoc format
 
-GUD USB Display
-===============
+= GUD USB Display
 
 ```
 A while back I had the idea to turn a Raspberry Pi Zero into a $5
@@ -13,20 +12,30 @@ GUD is an open https://elixir.bootlin.com/linux/v5.13-rc1/source/include/drm/gud
 A video to show how it performs with a Raspberry Pi Gadget: https://youtu.be/AhGZWwUm8JU
 
 
-Images
-------
+== Images
 
 There are USB gadget images for the https://github.com/notro/gud/wiki/Raspberry-Pi[Raspberry Pi]
 
 
-USB VID:PID
------------
+== Buyers Guide
 
-If you sell a display based on this protocol then you need to add your own PID:VID to the https://elixir.bootlin.com/linux/v5.13-rc1/C/ident/gud_id_table[host driver]. 
+When GUD devices become available in the shops and you consider buying one check if it's using USB id 16d0:10a9.
+If it does make sure it's possible for you to update the firmware.
+The GUD driver will not accept quirks for this USB id so make sure the firmware can be updated should problems arise.
 
-https://github.com/openmoko/openmoko-usb-oui/pull/10[1d50:614d] is reserved for the Linux gadget implementation. If you're unsure about the requirements for using this OpenMoko PID, ask on the PR: https://github.com/openmoko/openmoko-usb-oui/pull/10[openmoko-usb-oui/pull/10].
 
-.Ways to get a VID:PID
+== USB VID:PID
+
+USB devices uses a VID:PID to uniquely identify themselves to the host.
+
+The GUD Linux driver has 2 VID:PID's that might be free to use when making your device depending on meeting the conditions:
+
+1d50:614d:: Can be used by the Linux Gadget implementation. If you're unsure about the requirements for using this OpenMoko PID, ask on the PR: https://github.com/openmoko/openmoko-usb-oui/pull/10[openmoko-usb-oui/pull/10].
+
+16d0:10a9:: https://www.mcselec.com/index.php?page=shop.product_details&flypage=shop.flypage&product_id=92&option=com_phpshop&Itemid=4[MCS Electronics PID]. See https://github.com/notro/gud/blob/master/16d0-10a9-license.txt[gud/16d0-10a9-license.txt] for conditions.
+
+
+=== Ways to get a VID:PID
 
 1. https://www.usb.org/getting-vendor-id[Become a member] of the USB-IF and get a VID. The annual membership fee is US$5,000.
 
@@ -34,6 +43,26 @@ https://github.com/openmoko/openmoko-usb-oui/pull/10[1d50:614d] is reserved for 
 
 2. Some companies are known to provide their microcontroller customers with a PID from their VID
 
-3. Buy a https://www.mcselec.com/index.php?page=shop.product_details&flypage=shop.flypage&product_id=92&option=com_phpshop&Itemid=4[USB Product ID] for EUR 18.09
+3. Buy a https://www.mcselec.com/index.php?page=shop.product_details&flypage=shop.flypage&product_id=92&option=com_phpshop&Itemid=4[USB Product ID] for EUR 14.95+VAT
 
 
+=== New VID:PID in old kernel
+
+A UDEV rule can be used to add a VID:PID to a GUD kernel driver that doesn't support it.
+
+Show ID's supported by the driver:
+
+    $ modinfo gud | grep alias
+    alias:          usb:v1D50p614Dd*dc*dsc*dp*icFFisc*ip*in*
+
+Here is how to add support for 16d0:10a9 in a Linux v5.13 kernel:
+
+./etc/udev/rules.d/40-usb-gud.rules
+----
+ACTION=="add", SUBSYSTEM=="usb", \
+        ATTR{idVendor}=="16d0", ATTR{idProduct}=="10a9", \
+        RUN+="/sbin/modprobe -b gud"
+
+ACTION=="add", SUBSYSTEM=="drivers", ENV{DEVPATH}=="/bus/usb/drivers/gud", \
+        ATTR{new_id}="16d0 10a9"
+----
