@@ -17,23 +17,7 @@ A video to show how it performs with a Raspberry Pi Gadget: https://youtu.be/AhG
 There are USB gadget images for the https://github.com/notro/gud/wiki/Raspberry-Pi[Raspberry Pi]
 
 
-== Buyers Guide
-
-When GUD devices become available in the shops and you consider buying one check if it's using USB id 16d0:10a9.
-If it does make sure it's possible for you to update the firmware.
-The GUD driver will not accept quirks for this USB id so make sure the firmware can be updated should problems arise.
-
-
 == USB VID:PID
-
-USB devices uses a VID:PID to uniquely identify themselves to the host.
-
-The GUD Linux driver has 2 VID:PID's that might be free to use when making your device depending on meeting the conditions:
-
-1d50:614d:: Can be used by the Linux Gadget implementation. If you're unsure about the requirements for using this OpenMoko PID, ask on the PR: https://github.com/openmoko/openmoko-usb-oui/pull/10[openmoko-usb-oui/pull/10].
-
-16d0:10a9:: https://www.mcselec.com/index.php?page=shop.product_details&flypage=shop.flypage&product_id=92&option=com_phpshop&Itemid=4[MCS Electronics PID]. See https://github.com/notro/gud/blob/master/16d0-10a9-license.txt[gud/16d0-10a9-license.txt] for conditions.
-
 
 === Ways to get a VID:PID
 
