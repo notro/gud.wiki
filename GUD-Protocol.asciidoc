@@ -139,7 +139,7 @@ GUD_PIXEL_FORMAT_R8 or GUD_PIXEL_FORMAT_GREY8:: For 8-bit greyscale. There's a D
 
 GUD_PIXEL_FORMAT_RGB332:: DRM fourcc {elixir}/DRM_FORMAT_RGB332[DRM_FORMAT_RGB332]. I couldn't find any userspace render support for this format.
 
-GUD_PIXEL_FORMAT_RGB888:: DRM fourcc {elixir}/DRM_FORMAT_RGB888[DRM_FORMAT_RGB888].
+GUD_PIXEL_FORMAT_RGB888:: DRM fourcc {elixir}/DRM_FORMAT_RGB888[DRM_FORMAT_RGB888]. The same color depth as GUD_PIXEL_FORMAT_XRGB888 but better throughput due to smaller buffers that also compresses better.
 
 === GUD_REQ_SET_BUFFER
 
