@@ -1,0 +1,123 @@
+// REMEMBER this is asciidoc format
+
+:elixir: https://elixir.bootlin.com/linux/latest/A/ident
+
+GUD USB Display Protocol
+========================
+
+GUD doesn't have a formal protocol specification, it's the Linux implementation that defines the protocol.
+
+The following tries to give an overview of the protocol and how the host driver uses it.
+
+== Endpoints
+
+The GUD protocol requires 2 endpoints:
+
+- The default control endpoint 0
+- A bulk OUT endpoint for pixel data
+
+
+== Control requests
+
+Control requests are sent as VENDOR type and INTERFACE recipient.
+
+bRequestType::
+    IN = 0xc1, OUT = 0x41
+
+wValue::
+    index for connector requests, 0 otherwise
+
+wIndex::
+    USB interface index
+
+Reference: {elixir}/gud_usb_control_msg[gud_usb_control_msg()]
+
+
+== Device status
+
+If the device stalls a control request the driver issues a {elixir}/GUD_REQ_GET_STATUS[GUD_REQ_GET_STATUS] to find out the reason. +
+If {elixir}/GUD_DISPLAY_FLAG_STATUS_ON_SET[GUD_DISPLAY_FLAG_STATUS_ON_SET] is set, the driver also checks status after each GUD_REQ_SET request.
+
+
+== Driver probe
+
+When a USB device is plugged in and there's a match in {elixir}/gud_id_table[gud_id_table]{startsb}{endsb}, {elixir}/gud_probe[gud_probe()] is called. The probe function issues requests to determine the device capabilities
+
+{elixir}/GUD_REQ_GET_DESCRIPTOR[GUD_REQ_GET_DESCRIPTOR]:: If the returned values look sane probing continues. If not the driver returns `-ENODEV` and another driver can give it a go. This makes it possible for the device to include other VENDOR class interfaces for other purposes.
+
+{elixir}/GUD_REQ_GET_FORMATS[GUD_REQ_GET_FORMATS]:: Get supported pixel formats. If the device doesn't support XRGB8888, the driver will provide emulation for this format (a format all of userspace supports).
+
+{elixir}/GUD_REQ_GET_PROPERTIES[GUD_REQ_GET_PROPERTIES]:: Get the device properties (currently only rotation). The device returns zero if it doesn't support any device properties.
+
+{elixir}/GUD_REQ_GET_CONNECTORS[GUD_REQ_GET_CONNECTORS]:: Get array of connector descriptors.
+  {elixir}/GUD_REQ_GET_CONNECTOR_PROPERTIES[GUD_REQ_GET_CONNECTOR_PROPERTIES]::: For each connector fetch supported properties if any. `wValue` is set to the connector index.
+    {elixir}/GUD_REQ_GET_CONNECTOR_TV_MODE_VALUES[GUD_REQ_GET_CONNECTOR_TV_MODE_VALUES]::: If property is {elixir}/GUD_PROPERTY_TV_MODE[GUD_PROPERTY_TV_MODE] fetch the possible values as strings.
+
+
+== Connector
+
+`wValue` is set to the connector index.
+
+=== Status
+
+If {elixir}/GUD_CONNECTOR_FLAGS_POLL_STATUS[GUD_CONNECTOR_FLAGS_POLL_STATUS] is set the driver polls the connector status every 10 seconds.
+
+{elixir}/GUD_REQ_SET_CONNECTOR_FORCE_DETECT[GUD_REQ_SET_CONNECTOR_FORCE_DETECT]:: Issued first if userspace asks for status, but not on poll requests.
+
+{elixir}/GUD_REQ_GET_CONNECTOR_STATUS[GUD_REQ_GET_CONNECTOR_STATUS]:: Get connector status. If status has changed or {elixir}/GUD_CONNECTOR_STATUS_CHANGED[GUD_CONNECTOR_STATUS_CHANGED] is set, userspace is {elixir}/drm_kms_helper_hotplug_event[notified]. Userspace will now refetch the display modes.
+
+=== Display modes
+
+Display modes can be fetched as either EDID data or an array of display modes.
+If GUD_REQ_GET_CONNECTOR_MODES returns zero, EDID is used to create the display modes.
+If both display modes and EDID are returned, EDID is just passed on to userspace in the EDID connector property.
+
+{elixir}/GUD_REQ_GET_CONNECTOR_EDID[GUD_REQ_GET_CONNECTOR_EDID]:: Get https://en.wikipedia.org/wiki/Extended_Display_Identification_Data[Extended Display Identification Data]. The device returns the EDID blocks it has or zero if None. One benefit of using EDID even for fixed size displays is that it provides a means for userspace to give a name to the monitor/display.
+
+{elixir}/GUD_REQ_GET_CONNECTOR_MODES[GUD_REQ_GET_CONNECTOR_MODES]:: Get array of display modes. The preferred mode should be marked using {elixir}/GUD_DISPLAY_MODE_FLAG_PREFERRED[GUD_DISPLAY_MODE_FLAG_PREFERRED]. Even if there's just one mode it should be marked (https://mpv.io/[mpv] issues a warning if not and says it will use the first mode).
+
+
+== Display state
+
+State changes can be triggered from several sources: DRM_IOCTL/fbdev/sysfs.
+
+{elixir}/GUD_REQ_SET_STATE_CHECK[GUD_REQ_SET_STATE_CHECK]:: Check the provided state. The entire state is sent each time with all properties included even if they haven't changed.
+The device shall stall the request and set status {elixir}/GUD_STATUS_INVALID_PARAMETER[GUD_STATUS_INVALID_PARAMETER] if it can't implement the state. This will tell userspace to try something else.
+The device must always check that the state is valid.
+The host can override the device provided display modes using the https://www.kernel.org/doc/Documentation/fb/modedb.txt[video=] kernel command line parameter or by providing custom https://www.kernel.org/doc/html/latest/admin-guide/edid.html[EDID data].
+Userspace can do state checks without following up with a state commit.
+
+{elixir}/GUD_REQ_SET_STATE_COMMIT[GUD_REQ_SET_STATE_COMMIT]:: Apply the previously sent `GUD_REQ_SET_STATE_CHECK` state.
+
+{elixir}/GUD_REQ_SET_CONTROLLER_ENABLE[GUD_REQ_SET_CONTROLLER_ENABLE]:: Enable/disable the display controller.
+
+{elixir}/GUD_REQ_SET_DISPLAY_ENABLE[GUD_REQ_SET_DISPLAY_ENABLE]:: Enable/disable display output.
+
+This is what happens on the first state commit on a disabled display pipeline ({elixir}/gud_pipe_update[gud_pipe_update()]):
+
+1. GUD_REQ_SET_STATE_CHECK
+
+2. GUD_REQ_SET_CONTROLLER_ENABLE=1
+
+3. GUD_REQ_SET_STATE_COMMIT
+
+4. If the crtc ACTIVE property in the DRM state is not 0: GUD_REQ_SET_CONTROLLER_ENABLE=1 (see https://github.com/notro/gud/blob/master/tests/test_properties.py[tests/test_properties.py::test_active])
+
+5. Update framebuffer
+
+
+== Framebuffer update
+
+The sending of framebuffer changes can be triggered several ways:
+
+- {elixir}/DRM_IOCTL_MODE_ATOMIC[DRM_IOCTL_MODE_ATOMIC] (state commit) when the fb has changed or plane property {elixir}/prop_fb_damage_clips[FB_DAMAGE_CLIPS] is set.
+- {elixir}/DRM_IOCTL_MODE_PAGE_FLIP[DRM_IOCTL_MODE_PAGE_FLIP]
+- {elixir}/DRM_IOCTL_MODE_DIRTYFB[DRM_IOCTL_MODE_DIRTYFB]
+- fbdev {elixir}/drm_fb_helper_deferred_io[mmap] or {elixir}/drm_fb_helper_sys_imageblit[fbcon]
+
+
+{elixir}/GUD_REQ_SET_BUFFER[GUD_REQ_SET_BUFFER]:: Info about the following buffer transfer: placement, size and compression.
+
+BULK:: The buffer is transferred on the bulk OUT endpoint.
+
+If {elixir}/GUD_DISPLAY_FLAG_FULL_UPDATE[GUD_DISPLAY_FLAG_FULL_UPDATE] is set the entire framebuffer is transferred each time and the control request is not issued. It will be issued however on the retry should the bulk transfer return an error.
