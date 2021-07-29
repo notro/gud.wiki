@@ -38,10 +38,6 @@ $ git clone https://github.com/tomba/kmsxx
 $ cd kmsxx/
 $ git submodule update --init
 
-$ # If PR is not merged yet (https://github.com/tomba/kmsxx/pull/63):
-$ git fetch origin +refs/pull/63/head:refs/pull/origin/63
-$ git checkout -b gud pull/origin/63
-
 $ # If the display uses the new USB connector type:
 $ # (libdrm doesn't have DRM_MODE_CONNECTOR_USB yet, so it's hardcoded)
 $ curl https://gist.githubusercontent.com/notro/1379ba97e1cbdea847d02688b75d2805/raw/0966305fcbf1b0e794b9de86caf84b1ff43bedbd/$ connector-Add-new-DRM-connector-types.patch | git am
