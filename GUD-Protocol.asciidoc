@@ -38,6 +38,8 @@ Reference: {elixir}/gud_usb_control_msg[gud_usb_control_msg()]
 If the device stalls a control request the driver issues a {elixir}/GUD_REQ_GET_STATUS[GUD_REQ_GET_STATUS] to find out the reason. +
 If {elixir}/GUD_DISPLAY_FLAG_STATUS_ON_SET[GUD_DISPLAY_FLAG_STATUS_ON_SET] is set, the driver also checks status after each GUD_REQ_SET request.
 
+The only status value that has special meaning is GUD_STATUS_INVALID_PARAMETER for GUD_REQ_SET_STATE_CHECK (see further down).
+
 
 == Driver probe
 
