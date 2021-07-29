@@ -84,6 +84,9 @@ $ pytest-3 -m 'not stall'
 # Don't run the direct tests at all
 $ pytest-3 -m 'not direct'
 
+# Don't run the grid test
+$ pytest-3 -k 'not test_grid'
+
 # Show why some tests are skipped
 $ pytest-3 -rs
 
