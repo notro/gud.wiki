@@ -4,7 +4,7 @@ The Linux host driver is available in mainline since v5.13: https://elixir.bootl
 
 It's been backported to 5.10 in the downstream Raspberry Pi repo: https://github.com/raspberrypi/linux/pull/4463.
 
-Development tree: https://cgit.freedesktop.org/drm/drm-misc/tree/drivers/gpu/drm/gud
+Development tree: https://cgit.freedesktop.org/drm/drm-misc/tree/drivers/gpu/drm/gud (https://www.kernel.org/doc/html/latest/process/maintainers.html#drm-driver-for-generic-usb-display[ref])
 
 == Asynchronous flushing
 
