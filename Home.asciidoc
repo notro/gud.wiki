@@ -7,7 +7,7 @@ A while back I had the idea to turn a Raspberry Pi Zero into a $5
 USB to HDMI/SDTV/DPI display adapter.
 ```
 
-GUD is an open https://elixir.bootlin.com/linux/v5.13-rc1/source/include/drm/gud.h[USB display protocol].
+GUD is an open https://github.com/notro/gud/wiki/GUD-Protocol[USB display protocol].
 
 A video to show how it performs with a Raspberry Pi Gadget: https://youtu.be/AhGZWwUm8JU
 
