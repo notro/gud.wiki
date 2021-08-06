@@ -48,5 +48,6 @@ ACTION=="add", SUBSYSTEM=="usb", \
         RUN+="/sbin/modprobe -b gud"
 
 ACTION=="add", SUBSYSTEM=="drivers", ENV{DEVPATH}=="/bus/usb/drivers/gud", \
-        ATTR{new_id}="16d0 10a9"
+        ATTR{new_id}="16d0 10a9 ff"
 ----
+Note: ff is VENDOR class interface
