@@ -1,5 +1,28 @@
 // REMEMBER this is asciidoc format
 
+== New VID:PID in old kernel
+
+A UDEV rule can be used to add a VID:PID to a GUD kernel driver that doesn't support it.
+
+Show ID's supported by the https://elixir.bootlin.com/linux/latest/C/ident/gud_id_table[driver]:
+
+    $ modinfo gud | grep alias
+    alias:          usb:v1D50p614Dd*dc*dsc*dp*icFFisc*ip*in*
+
+Here is how to add support for 16d0:10a9 in a Linux v5.13 kernel:
+
+./etc/udev/rules.d/40-usb-gud.rules
+----
+ACTION=="add", SUBSYSTEM=="usb", \
+        ATTR{idVendor}=="16d0", ATTR{idProduct}=="10a9", \
+        RUN+="/sbin/modprobe -b gud"
+
+ACTION=="add", SUBSYSTEM=="drivers", ENV{DEVPATH}=="/bus/usb/drivers/gud", \
+        ATTR{new_id}="16d0 10a9 ff"
+----
+Note: ff is VENDOR class interface
+
+
 == Use from the command line
 
 === Video player
