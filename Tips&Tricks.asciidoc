@@ -22,6 +22,11 @@ ACTION=="add", SUBSYSTEM=="drivers", ENV{DEVPATH}=="/bus/usb/drivers/gud", \
 ----
 Note: ff is VENDOR class interface
 
+----
+$ cat /sys/bus/usb/drivers/gud/new_id
+16d0 10a9 ff
+----
+
 
 == Use from the command line
 
