@@ -40,7 +40,7 @@ $ git submodule update --init
 
 $ # If the display uses the new USB connector type:
 $ # (libdrm doesn't have DRM_MODE_CONNECTOR_USB yet, so it's hardcoded)
-$ curl https://gist.githubusercontent.com/notro/1379ba97e1cbdea847d02688b75d2805/raw/0966305fcbf1b0e794b9de86caf84b1ff43bedbd/$ connector-Add-new-DRM-connector-types.patch | git am
+$ curl https://gist.githubusercontent.com/notro/1379ba97e1cbdea847d02688b75d2805/raw/0966305fcbf1b0e794b9de86caf84b1ff43bedbd/connector-Add-new-DRM-connector-types.patch | git am
 
 $ meson build
 $ ninja -C build
