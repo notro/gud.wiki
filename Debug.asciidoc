@@ -26,14 +26,63 @@ I:* If#= 0 Alt= 0 #EPs= 1 Cls=ff(vend.) Sub=00 Prot=00 Driver=gud
 E:  Ad=01(O) Atr=02(Bulk) MxPS= 512 Ivl=0ms
 ----
 
-== Statistics
+== debugfs
 
- $ sudo cat /sys/kernel/debug/dri/0/stats
+Statistics
+
+ $ sudo cat /sys/kernel/debug/dri/<n>/stats
  Max buffer size: 16.0 MiB
  Number of errors:  0
  Compression:       lz4
  Compression ratio: 103.7
 
+DRM state
+----
+$ sudo cat /sys/kernel/debug/dri/<n>/state
+plane[31]: plane-0
+        crtc=crtc-0
+        fb=42
+                allocated by = [fbcon]
+                refcount=2
+                format=RG16 little-endian (0x36314752)
+                modifier=0x0
+                size=1920x1080
+                layers:
+                        size[0]=1920x1080
+                        pitch[0]=3840
+                        offset[0]=0
+                        obj[0]:
+                                name=0
+                                refcount=3
+                                start=00010000
+                                size=4149248
+                                imported=no
+                                pages_use_count=0
+                                vmap_use_count=0
+                                vaddr=00000000
+        crtc-pos=1920x1080+0+0
+        src-pos=1920.000000x1080.000000+0.000000+0.000000
+        rotation=1
+        normalized-zpos=0
+        color-encoding=ITU-R BT.601 YCbCr
+        color-range=YCbCr limited range
+crtc[33]: crtc-0
+        enable=1
+        active=1
+        self_refresh_active=0
+        planes_changed=1
+        mode_changed=0
+        active_changed=0
+        connectors_changed=0
+        color_mgmt_changed=0
+        plane_mask=1
+        connector_mask=1
+        encoder_mask=1
+        mode: "1920x1080": 60 148500 1920 2008 2052 2200 1080 1084 1089 1125 0x48 0x5
+connector[36]: HDMI-A-1
+        crtc=crtc-0
+        self_refresh_aware=0
+----
 
 == sysfs
 
