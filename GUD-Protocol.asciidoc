@@ -125,23 +125,25 @@ BULK:: The buffer is transferred on the bulk OUT endpoint.
 If {elixir}/GUD_DISPLAY_FLAG_FULL_UPDATE[GUD_DISPLAY_FLAG_FULL_UPDATE] is set the entire framebuffer is transferred each time and the control request is not issued. It will be issued however on the retry should the bulk transfer return an error.
 
 
+== Protocol changes
+
+=== Linux 5.13
+Initial version
+
+=== Linux 5.16
+
+Added pixel formats:
+
+- GUD_PIXEL_FORMAT_R8
+- GUD_PIXEL_FORMAT_RGB332
+- GUD_PIXEL_FORMAT_RGB888
+
+
 == Future enhancements
 
 Ideas for future enhancements of the GUD protocol.
 
 Pixel formats and properties can be added without using flags or bumping the protocol version.
-
-=== Pixel formats
-
-Info about formats and how they are stored in memory: https://www.kernel.org/doc/html/latest/userspace-api/media/v4l/pixfmt-rgb.html[Linux Media Infrastructure » 2. Image Formats » 2.5. RGB Formats]
-
-Pending patches: https://lore.kernel.org/dri-devel/20210817122917.49929-1-noralf@tronnes.org/T/[drm/gud: Add some more pixel formats]
-
-GUD_PIXEL_FORMAT_R8 or GUD_PIXEL_FORMAT_GREY8:: For 8-bit greyscale. There's a DRM fourcc {elixir}/DRM_FORMAT_R8[DRM_FORMAT_R8], but it's tied to GR88 somehow so not sure if this is something special. At least there's no userspace support for greyscale so probably no point in exposing this to userspace anyways. Use {elixir}/drm_fb_xrgb8888_to_gray8[drm_fb_xrgb8888_to_gray8()] for XRGB8888 emulation.
-
-GUD_PIXEL_FORMAT_RGB332:: DRM fourcc {elixir}/DRM_FORMAT_RGB332[DRM_FORMAT_RGB332]. I couldn't find any userspace render support for this format.
-
-GUD_PIXEL_FORMAT_RGB888:: DRM fourcc {elixir}/DRM_FORMAT_RGB888[DRM_FORMAT_RGB888]. The same color depth as GUD_PIXEL_FORMAT_XRGB888 but better throughput due to smaller buffers that also compresses better.
 
 === GUD_REQ_SET_BUFFER
 
