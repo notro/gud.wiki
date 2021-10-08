@@ -14,7 +14,10 @@ The kernel thread copies the changed area from the framebuffer into a temporary 
 
 This means that userspace doesn't know when the update has happened, to userspace it looks like the GUD device is blazingly fast (and thus `modetest -v` will give bogus fps numbers).
 
-The reason for doing it like that is because some/most Desktop Environments runs all displays in the same rendering loop and the slowest one sets the pace. This would really hamper performance on that 60/120Hz primary display (https://blogs.gnome.org/shell-dev/2020/07/02/splitting-up-the-frame-clock/[GNOME fixed this in 3.38]).
+The reason for doing it like that is because some Desktop Environments runs all displays in the same rendering loop and the slowest one sets the pace. This would really hamper performance on that 60/120Hz primary display.
+
+- https://blogs.gnome.org/shell-dev/2020/07/02/splitting-up-the-frame-clock/[GNOME fixed this in 3.38].
+- https://cgit.freedesktop.org/xorg/xserver/commit/?id=68f01c0f02ece4f6efe9ce18be81244246a1e114[Xorg: modesetting: Add option for non-vsynced flips for "secondary" outputs.]
 
 Linux v5.15 will get a module parameter `async_flush` that can control this behaviour: https://cgit.freedesktop.org/drm/drm-misc/commit/?id=a0356899ebe8ecde0da9c5685cc47154db973a5e[drm/gud: Add async_flush module parameter].
 
