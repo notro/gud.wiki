@@ -52,7 +52,7 @@ It's not possible to ignore or block a udev event (https://classicforum.manjaro.
 
 ==== GNOME
 
-Support for letting GNOME ignore displays has just been added: https://gitlab.gnome.org/GNOME/mutter/-/commit/8989c42d407436aa8f1976c17de22b73ed6a6caa[backend/native: Add udev rule to ignore vkms devices]
+Support for letting GNOME ignore displays was  https://gitlab.gnome.org/GNOME/mutter/-/commit/8989c42d407436aa8f1976c17de22b73ed6a6caa[added] in GNOME 40:
 
     DRIVER=="gud", SUBSYSTEM=="USB", TAG+="mutter-device-ignore"
 
