@@ -38,8 +38,6 @@ Compression ratio: 2.5
 
 ----
 
-*Note:* GUD could benefit from getting support for RGB888, which would give the same color depth as XRGB8888, but with increased throughput.
-
 
 == Measure throughput using perf-direct.py and perf-kms.py
 
