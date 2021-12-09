@@ -103,7 +103,7 @@ This is what happens on the first state commit on a disabled display pipeline ({
 
 3. GUD_REQ_SET_STATE_COMMIT
 
-4. If the crtc ACTIVE property in the DRM state is not 0: GUD_REQ_SET_CONTROLLER_ENABLE=1 (see https://github.com/notro/gud/blob/master/tests/test_properties.py[tests/test_properties.py::test_active])
+4. GUD_REQ_SET_DISPLAY_ENABLE=1 (unless the crtc ACTIVE property in the DRM state is 0, see https://github.com/notro/gud/blob/master/tests/test_properties.py[tests/test_properties.py::test_active])
 
 5. Update framebuffer
 
