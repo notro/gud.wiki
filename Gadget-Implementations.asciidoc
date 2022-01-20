@@ -13,6 +13,14 @@ Wiki: https://github.com/notro/gud/wiki/Linux-Gadget-Driver
 - https://gist.github.com/ZenithalHourlyRate/220186818bae434386e80c62ee1bc7bc[postmarketOS]
 
 
+== Userspace Linux
+
+It should be possible to implement GUD in userspace using https://elixir.bootlin.com/linux/latest/source/drivers/usb/gadget/function/f_fs.c[USB FunctionFS]. The problem is that AFAICT this leads to a memcpy when the USB buffer crosses from the kernel into userspace.
+This will degrade performance, but since I haven't tried it I don't know how severe this is.
+
+Going from userspace into the DRM buffers is no problem since they can be mmap'ed.
+
+
 == Raspberry Pi Pico
 
 Source: https://github.com/notro/gud-pico
