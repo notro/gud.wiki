@@ -1,6 +1,17 @@
 // REMEMBER this is asciidoc format
 
-List of GUD Gadget open source implementations apart from the https://github.com/notro/gud/wiki/Linux-Gadget-Driver[Linux] one.
+GUD Gadget open source implementations.
+
+== Linux
+
+Source: https://github.com/notro/gud/tree/master/buildroot/external/linux-patches/gud_gadget
+
+Wiki: https://github.com/notro/gud/wiki/Linux-Gadget-Driver
+
+- https://github.com/notro/gud/wiki/Raspberry-Pi[Raspberry Pi]
+
+- https://gist.github.com/ZenithalHourlyRate/220186818bae434386e80c62ee1bc7bc[postmarketOS]
+
 
 == Raspberry Pi Pico
 
