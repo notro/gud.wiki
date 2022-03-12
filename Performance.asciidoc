@@ -138,8 +138,9 @@ Running `modetest` on the device itself and thus driving the display directly sh
 - https://gist.github.com/notro/1fbd5df09c71261d0d7773a755ac9ee8[Raspberry Pi 4]
 - https://gist.github.com/notro/4d94256ac1f9f482995d96230a318a5c[Raspberry Pi Zero]
 
-I have tried to track down what's going on here, but gave up (https://gist.github.com/notro/bddbb1c39fc1c1bc519d20c2bf373cd4[details]). I haven't got a SPI analyzer so I can't see what actually happens on the bus. TODO: check using a stock Raspberry Pi OS.
+I have tried to track down what's going on here, but gave up (https://gist.github.com/notro/bddbb1c39fc1c1bc519d20c2bf373cd4[details]). I haven't got a SPI analyzer so I can't see what actually happens on the bus.
 
+It turns out that the problem is the VPU clock changing: See https://github.com/raspberrypi/linux/issues/3381
 
 == Maximum theoretical USB bulk throughput
 
