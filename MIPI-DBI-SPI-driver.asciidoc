@@ -1,5 +1,7 @@
 // REMEMBER this is asciidoc format
 
+**Note**: This driver will be removed in the next release in favour of https://github.com/notro/panel-mipi-dbi/wiki[panel-mipi-dbi]
+
 This https://github.com/notro/gud/blob/master/buildroot/external/board/raspberrypi/linux-patches/drm-tiny-Add-a-generic-MIPI-DBI-SPI-driver.patch[driver] can be used with MIPI DBI compatible SPI panels.
 
 .Device Tree properties:
