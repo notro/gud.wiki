@@ -36,7 +36,7 @@ https://github.com/mpv-player/mpv[mpv] is able to output to a https://mpv.io/man
 
     mpv --vo=drm --drm-connector=0.HDMI-A-1 movie.mp4
 
-This Pull request is necessary for USB connector type devices: https://github.com/mpv-player/mpv/pull/8989[drm_common: support USB connector type]
+Note: https://github.com/mpv-player/mpv/releases/tag/v0.34.0[v0.34.0] is needed for https://github.com/mpv-player/mpv/pull/8989[USB connector] type devices.
 
 
 === Python lowlevel
