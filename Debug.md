@@ -1,18 +1,19 @@
-// REMEMBER this is asciidoc format
-
 A list of various things to try or look at if you have problems or if you're just curious.
 
 
-== USB device info
+## USB device info
 
- $ lsusb -d 1d50:614d
+```
+$ lsusb -d 1d50:614d
+```
 
 Get the strings as well (this can cause the device to lock up...):
-
- $ sudo lsusb -v -d 1d50:614d
+```
+$ sudo lsusb -v -d 1d50:614d
+```
 
 Get the strings from the kernel (cached):
-----
+```
 $ sudo cat /sys/kernel/debug/usb/devices
 
 T:  Bus=01 Lev=02 Prnt=02 Port=03 Cnt=02 Dev#=  5 Spd=480  MxCh= 0
@@ -24,20 +25,21 @@ S:  SerialNumber=00000000f239041b
 C:* #Ifs= 1 Cfg#= 1 Atr=80 MxPwr=120mA
 I:* If#= 0 Alt= 0 #EPs= 1 Cls=ff(vend.) Sub=00 Prot=00 Driver=gud
 E:  Ad=01(O) Atr=02(Bulk) MxPS= 512 Ivl=0ms
-----
+```
 
-== debugfs
+## debugfs
 
 Statistics
-
- $ sudo cat /sys/kernel/debug/dri/<n>/stats
- Max buffer size: 16.0 MiB
- Number of errors:  0
- Compression:       lz4
- Compression ratio: 103.7
+```
+$ sudo cat /sys/kernel/debug/dri/<n>/stats
+Max buffer size: 16.0 MiB
+Number of errors:  0
+Compression:       lz4
+Compression ratio: 103.7
+```
 
 DRM state
-----
+```
 $ sudo cat /sys/kernel/debug/dri/<n>/state
 plane[31]: plane-0
         crtc=crtc-0
@@ -82,11 +84,11 @@ crtc[33]: crtc-0
 connector[36]: HDMI-A-1
         crtc=crtc-0
         self_refresh_aware=0
-----
+```
 
-== sysfs
+## sysfs
 
-----
+```
 # DRM device and their connectors
 $ ls /sys/class/drm/
 card0  card0-HDMI-A-1  version
@@ -104,13 +106,13 @@ echo 0 | sudo tee /sys/module/drm_kms_helper/parameters/fbdev_emulation
 # Backlight (if supported)
 echo 50 | sudo tee /sys/class/backlight/card0-USB-1-backlight/brightness
 
-----
+```
 
 
-== DRM debug
+## DRM debug
 
-The https://www.kernel.org/doc/html/latest/gpu/drm-internals.html#c.drm_debug_category[drm.debug] module parameter sets the logging filter:
-----
+The [drm.debug](https://www.kernel.org/doc/html/latest/gpu/drm-internals.html#c.drm_debug_category) module parameter sets the logging filter:
+```
 DRM_UT_CORE		= 0x01		DRM core (ioctl's etc.)
 DRM_UT_DRIVER		= 0x02		Driver
 DRM_UT_KMS		= 0x04		Kernel Mode Setting
@@ -119,10 +121,10 @@ DRM_UT_ATOMIC		= 0x10		Atomic
 DRM_UT_STATE		= 0x40		Atomic state
 DRM_UT_DRMRES		= 0x200		Managed resources
 
-----
+```
 
 Driver logging only:
-----
+```
 $ sudo dmesg -C
 $ echo 2 | sudo tee /sys/module/drm/parameters/debug
 $ dmesg -w
@@ -153,10 +155,10 @@ $ dmesg -w
 [  456.174554] gud 1-1.4:1.0: [drm:gud_flush_rect [gud]] Flushing [FB:42] 1920x1200+0+0
 [  456.198229] gud 1-1.4:1.0: [drm:gud_usb_transfer [gud]] set: request=0x60 index=0 len=25
 
-----
+```
 
 Is the DRM device released when the display is unplugged or is userspace keeping a file descriptor open:
-----
+```
 $ sudo dmesg -C
 $ echo 0x200 | sudo tee /sys/module/drm/parameters/debug
 $ dmesg -w
@@ -166,29 +168,31 @@ $ dmesg -w
 ...
 [  500.617137] [drm:drm_dev_release] drmres release end
 
-----
+```
 
 Enable everything:
 
- $ echo 0xff | sudo tee /sys/module/drm/parameters/debug
+```
+$ echo 0xff | sudo tee /sys/module/drm/parameters/debug
+```
 
 
-== modetest
+## modetest
 
-https://gitlab.freedesktop.org/mesa/drm/blob/master/tests/modetest/modetest.c[modetest] is a simple tool to test drm drivers.
+[modetest](https://gitlab.freedesktop.org/mesa/drm/blob/master/tests/modetest/modetest.c) is a simple tool to test drm drivers.
 
 Build:
-----
+```
 $ sudo apt install meson libtool xutils-dev
 $ git clone https://gitlab.freedesktop.org/mesa/drm.git libdrm
 $ cd libdrm
 $ meson builddir/
 $ ninja -C builddir/ install
 
-----
+```
 
 Find connector id:
-----
+```
 $ sudo modetest -M gud -c | head
 Connectors:
 id      encoder status          name            size (mm)       modes   encoders
@@ -201,21 +205,21 @@ id      encoder status          name            size (mm)       modes   encoders
   #3 1920x1080i 30.00 1920 2008 2052 2200 1080 1084 1094 1125 74250 flags: phsync, pvsync, interlace; type: driver
   #4 1920x1080i 29.97 1920 2008 2052 2200 1080 1084 1094 1125 74176 flags: phsync, pvsync, interlace; type: driver
 
-----
+```
 
-Display a https://commons.wikimedia.org/wiki/File:SMPTE_Color_Bars.svg[test image]:
-----
+Display a [test image](https://commons.wikimedia.org/wiki/File:SMPTE_Color_Bars.svg):
+```
 $ sudo modetest -M gud -s 36:1920x1080@RG16
 setting mode 1920x1080-60.00Hz on connectors 36, crtc 33
 failed to set gamma: Function not implemented
 
 <press enter to stop>
 
-----
+```
 (RG16 is RGB565, XR24 is XRGB8888)
 
 Test properties (obj id for the property is the plane/connector/crtc id being operated on):
-----
+```
 # Rotate plane 180
 sudo modetest -M gud -s 36:1024x768@RG16 -w 31:rotation:4
 # 50 pixels top margin
@@ -229,21 +233,21 @@ setting mode 1024x768-75.03Hz on connectors 36, crtc 33
 failed to set gamma: Function not implemented
 testing 1024x768@XR24 on plane 31, crtc 33
 
-----
+```
 
 
 Verbose modetest:
-----
+```
 $ LIBGL_DEBUG=verbose modetest
-----
+```
 
 
-== USB monitor
+## USB monitor
 
-https://www.kernel.org/doc/html/latest//usb/usbmon.html[usbmon] can be used to trace USB I/O.
-The https://github.com/notro/gud/blob/master/tools/monitor.py[tools/monitor.py] tool contains a GUD protocol parser that coupled with usbmon traces gives a view into what happens on the bus.
+[usbmon](https://www.kernel.org/doc/html/latest//usb/usbmon.html) can be used to trace USB I/O.
+The [tools/monitor.py](https://github.com/notro/gud/blob/master/tools/monitor.py) tool contains a GUD protocol parser that coupled with usbmon traces gives a view into what happens on the bus.
 
-----
+```
 # Plug in find bus number
 $ lsusb -d 1d50:614d
 Bus 001 Device 009: ID 1d50:614d OpenMoko, Inc.
@@ -375,4 +379,4 @@ Statistics:
         throughput: 1.6 kB/s
         fps=0.0
 
-----
+```
