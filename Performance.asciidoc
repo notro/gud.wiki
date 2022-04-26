@@ -1,9 +1,6 @@
-// REMEMBER this is asciidoc format
+// REMEMBER this is asciidoc format (rowspan in tables)
 
 = Performance
-:toc: 
-
-== Performance factors
 
 There are several factors that affect performance:
 
@@ -14,7 +11,7 @@ Compression::        lz4 works very well for desktop application use, not so goo
 CPU speed::          Mainly affects decompression
 RAM speed::          the received buffer is memcpy'ed into the framebuffer
 Buffer size::        If the work/decompression buffer on the host or device is smaller than the framebuffer, the transfer is split up possibly slowing down the transfer.
-Partial update::     If the graphics application is smart, it will tell the kernel which part of the framebuffer that has been updated often resulting in a (much) smaller USB transfer (Ubuntu 20.04 GNOME does not support that, x.org does).
+Partial update::     If the graphics application is smart, it will tell the kernel which part of the framebuffer that has been updated often resulting in a (much) smaller USB transfer.
 
 .Compare hardware factors
 |===
