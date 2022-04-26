@@ -1,15 +1,13 @@
-// REMEMBER this is asciidoc format
-
-The Linux Gadget driver is currently out-of-tree. + 
-The intention was initially to get it into mainline but now I'm not sure if I will get the time to do so. +
+The Linux Gadget driver is currently out-of-tree.  
+The intention was initially to get it into mainline but now I'm not sure if I will get the time to do so.  
 If someone wants to take on the task, please go ahead.
 
-.The gadget driver consists of two kernel modules:
-- https://github.com/notro/gud/blob/master/buildroot/external/linux-patches/gud_gadget/0004-drm-gud-Add-functionality-for-the-USB-gadget-side.patch[drivers/gpu/drm/gud/gud_gadget.c]
-- https://github.com/notro/gud/blob/master/buildroot/external/linux-patches/gud_gadget/0005-usb-gadget-function-Add-GUD-USB-Display-support.patch[drivers/usb/gadget/function/f_gud.c]
+The gadget driver consists of two kernel modules:
+- [drivers/gpu/drm/gud/gud_gadget.c](https://github.com/notro/gud/blob/master/buildroot/external/linux-patches/gud_gadget/0004-drm-gud-Add-functionality-for-the-USB-gadget-side.patch)
+- [drivers/usb/gadget/function/f_gud.c](https://github.com/notro/gud/blob/master/buildroot/external/linux-patches/gud_gadget/0005-usb-gadget-function-Add-GUD-USB-Display-support.patch)
 
-.Documentation/ABI/testing/configfs-usb-gadget-gud
-----
+Documentation/ABI/testing/configfs-usb-gadget-gud
+```
 What:		/config/usb-gadget/gadget/functions/gud.name
 Date:		Dec 2020
 KernelVersion:	5.10
@@ -23,9 +21,9 @@ Description:
 		compression - 8-bit mask of compressions to include.
 		formats - Byte string of GUD_PIXEL_FORMAT_* values to include.
 		connectors - 32-bit mask of connectors to include.
-----
+```
 
-== Flushing
+## Flushing
 
 When the gadget driver receives an update, it will wait if the previous update hasn't finished yet.
 Then it will decompress the buffer and memcpy it directly into the framebuffer that is being scanned out.
