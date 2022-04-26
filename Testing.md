@@ -1,10 +1,6 @@
-// REMEMBER this is asciidoc format
-
-:toc:
-
 ## GUD repo tests
 
-There are some tests in the repo directory https://github.com/notro/gud/tree/master/tests[tests].
+There are some tests in the repo directory [tests](https://github.com/notro/gud/tree/master/tests).
 
 
 ### Dependencies
@@ -13,13 +9,13 @@ Python >= 3.6 is needed because of the F-strings.
 
 This is how I install the dependencies on Raspberry Pi OS:
 
-----
+```
 $ sudo apt install python3-pytest
 $ sudo pip3 install pyusb lz4 numpy
-----
+```
 
-.libdrm
-----
+libdrm
+```
 $ sudo apt -y install meson libtool xutils-dev
 
 $ git clone https://gitlab.freedesktop.org/mesa/drm.git libdrm
@@ -28,10 +24,10 @@ $ cd libdrm
 $ meson build -Dinstall-test-programs=true
 $ ninja -C build
 $ sudo ninja -C build install
-----
+```
 
-.pykms
-----
+pykms
+```
 $ sudo apt-get install -y cmake libfmt-dev
 
 $ git clone https://github.com/tomba/kmsxx
@@ -50,25 +46,25 @@ $ sudo ldconfig
 
 $ # Put pykms in sys.path (python3 -m site):
 $ echo /usr/local/lib/arm-linux-gnueabihf/python3.7/site-packages | sudo tee /usr/local/lib/python3.7/dist-packages/arm-linux-gnueabihf.pth
-----
+```
 
 To avoid running tests as root, add these rules:
 
-./etc/udev/rules.d/70-gud-test.rules
-----
+/etc/udev/rules.d/70-gud-test.rules
+```
 ACTION=="add", SUBSYSTEM=="usb", ATTR{idVendor}=="1d50", ATTR{idProduct}=="614d", TAG+="uaccess"
 ACTION=="add", SUBSYSTEM=="usb", ATTR{idVendor}=="16d0", ATTR{idProduct}=="10a9", TAG+="uaccess"
 
 ACTION=="add", SUBSYSTEM=="backlight", KERNEL=="card*", RUN+="/bin/chmod 666 /sys/class/backlight/%k/brightness"
-----
+```
 
 ### pytest
 
 pytest is used to run the `tests/test_*.py` files.
 
-https://github.com/notro/gud/blob/master/tests/test_direct.py[tests/test_direct.py] contains tests that unbinds the kernel driver and talks directly to the device over USB.
+[tests/test_direct.py](https://github.com/notro/gud/blob/master/tests/test_direct.py) contains tests that unbinds the kernel driver and talks directly to the device over USB.
 
-----
+```
 # Run all tests
 $ pytest-3
 
@@ -102,10 +98,10 @@ $ pytest-3 --xrgb8888=RGB565
 # Test just one test and wait for keypress before disabling the display
 $ pytest-3 -v -s test_modes.py::TestModes::test_smpte[1920x1080-RGB565]
 
-----
+```
 
-Some useful https://docs.pytest.org/en/latest/reference/reference.html#command-line-flags[command line flags]:
-----
+Some useful [command line flags](https://docs.pytest.org/en/latest/reference/reference.html#command-line-flags):
+```
   -k EXPRESSION         only run tests which match the given substring expression.
   -m MARKEXPR           only run tests matching given mark expression.
   -x, --exitfirst       exit instantly on first error or failed test.
@@ -120,7 +116,7 @@ custom options:
                         XRGB8888 emulated format
   --test-delay=TEST_DELAY
                         Delay between tests (default 5 secs)
-----
+```
 
 ### Other tests
 
@@ -141,7 +137,7 @@ Compression ratios:
 
 - x2,3,4,8,16: Fill image with zeroes until it compresses to the desired ratio.
 
-----
+```
 # Performance tests using various compression ratios
 $ python3 tests/perf-{direct,kms}.py
 
@@ -151,9 +147,9 @@ $ python3 tests/perf-direct.py -p -f RGB565 -n -k
 # Rebind kernel driver after using perf-direct.py
 $ python3 -c "import gud; gud.find_first_setup().attach_kernel_driver()"
 
-----
+```
 
-See https://github.com/notro/gud/wiki/Performance[wiki/Performance]
+See [wiki/Performance](https://github.com/notro/gud/wiki/Performance)
 
 
 ## USB Compliance Tests
@@ -168,18 +164,18 @@ The USB Command Verifier is only available on Windows machines with a xHCI contr
 The Chapter 9 Tests should pass for a GUD device.
 
 Links:
-- https://www.usb.org/documents?search=&category%5B0%5D=50[USB-IF Tools]
-- http://billauer.co.il/blog/2019/06/usb-if-compliance-test/[USB 3.0 device compliance test notes]
+- [USB-IF Tools](https://www.usb.org/documents?search=&category%5B0%5D=50)
+- [USB 3.0 device compliance test notes](http://billauer.co.il/blog/2019/06/usb-if-compliance-test/)
 - https://www.keil.com/pack/doc/CMSIS_DV/group__usbd__comp__test.html
 
 
 ## Linux usbtest
 
-The Linux kernel has a https://elixir.bootlin.com/linux/latest/source/drivers/usb/misc/usbtest.c[usbtest] module which has some Chapter 9 tests and some other control tests. The tests are run using the https://elixir.bootlin.com/linux/latest/source/tools/usb/testusb.c[testusb] tool.
+The Linux kernel has a [usbtest](https://elixir.bootlin.com/linux/latest/source/drivers/usb/misc/usbtest.c) module which has some Chapter 9 tests and some other control tests. The tests are run using the [testusb](https://elixir.bootlin.com/linux/latest/source/tools/usb/testusb.c) tool.
 
 The device needs to be set appropriately as a usb test device.
 
-----
+```
 # Make sure gud isn't bound
 $ sudo modprobe -r gud
 
@@ -218,4 +214,4 @@ $ dmesg
 [424153.667506] usbtest 1-1.4:1.0: TEST 9:  ch9 (subset) control tests, 1 times
 [424194.610864] usbtest 1-1.4:1.0: TEST 10:  queue 15 control calls, 1 times
 
-----
+```
