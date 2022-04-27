@@ -21,6 +21,12 @@ The reason for doing it like that is because some Desktop Environments runs all 
 - [Xorg: modesetting: Add option for non-vsynced flips for "secondary" outputs.](https://cgit.freedesktop.org/xorg/xserver/commit/?id=68f01c0f02ece4f6efe9ce18be81244246a1e114)
 
 Linux v5.15 got a module parameter [async_flush](https://github.com/torvalds/linux/commit/a0356899ebe8ecde0da9c5685cc47154db973a5e) that can control this behaviour.
+This is one way of setting it:
+```
+$ cat /etc/modprobe.d/gud.conf
+options gud async_flush=0
+```
+
 
 ## Split transfers
 
