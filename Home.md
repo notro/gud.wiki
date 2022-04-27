@@ -8,7 +8,8 @@ USB to HDMI/SDTV/DPI display adapter.
 
 GUD is an open [USB display protocol](https://github.com/notro/gud/wiki/GUD-Protocol).
 
-A video to show how it performs with a Raspberry Pi Gadget: https://youtu.be/AhGZWwUm8JU
+A video to show how it performs with a Raspberry Pi Gadget: https://youtu.be/AhGZWwUm8JU  
+Update: Ubuntu 22.04 can [pass on damage clips](https://gitlab.gnome.org/GNOME/mutter/-/merge_requests/1879) to the DRM driver now so it behaves like the xorg examples in the video.
 
 
 ## Images
