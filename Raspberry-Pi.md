@@ -108,7 +108,7 @@ If it doesn't work, enable splash to see if anything shows up on the display:
 Enable by renaming `/boot/interfaces.pi[0|4]` to `/boot/interfaces`.
 `/etc/interfaces` is symlinked to this file. DHCP is used by default and the IP address is shown on the display.
 
-On the Raspberry Pi Zero W `/boot/wpa_supplicant` needs to be filled in.
+On the Raspberry Pi Zero W `/boot/wpa_supplicant.conf` needs to be filled in.
 
 On the client
 ```
