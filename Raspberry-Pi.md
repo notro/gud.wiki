@@ -29,6 +29,7 @@ Connect the cable to the USB-C connector.
 
 Linux kernel commandline options (/boot/cmdline.txt):
 - `rgb565` Only advertise the RGB565 format (default)
+- `rgb888` Only advertise the RGB888 format
 - `nocompression` Disable lz4 compression
 - `connectors=` Set mask on which connectors to include (ex. pi4: connectors=0x01)
 - `drm_dev=` Set DRM device index
