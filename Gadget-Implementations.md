@@ -24,6 +24,11 @@ Going from userspace into the DRM buffers is no problem since they can be mmap'e
 Source: https://github.com/notro/gud-pico
 
 
+## ESP32
+
+https://github.com/affbotics/esp32-usb-monitor
+
+
 ## Android
 
 It would have been really cool to see old tablets and phones reused as GUD touch displays!
