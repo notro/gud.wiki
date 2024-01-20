@@ -1,6 +1,6 @@
 The Linux host driver is available in mainline since v5.13: [drivers/gpu/drm/gud](https://elixir.bootlin.com/linux/latest/source/drivers/gpu/drm/gud)
 
-It's been backported to 5.10 in the downstream Raspberry Pi repo: https://github.com/raspberrypi/linux/pull/4463.
+5.10 backport: https://github.com/notro/gud/discussions/21#discussioncomment-7667439
 
 Development tree: https://cgit.freedesktop.org/drm/drm-misc/tree/drivers/gpu/drm/gud ([maintainers entry](https://www.kernel.org/doc/html/latest/process/maintainers.html#drm-driver-for-generic-usb-display))
 
