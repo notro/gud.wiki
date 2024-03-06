@@ -18,6 +18,8 @@ This will degrade performance, but since I haven't tried it I don't know how sev
 
 Going from userspace into the DRM buffers is no problem since they can be mmap'ed.
 
+Rust implementation (WIP): https://github.com/samcday/gud-gadget/
+
 
 ## Raspberry Pi Pico
 
