@@ -18,5 +18,7 @@ MS912X
 MacroSilicon USB to VGA/HDMI adapter (534d:6021)
 
 https://wiki.postmarketos.org/wiki/MS9132/MS912x
+SM768
+-----
 
-
+https://wiki.postmarketos.org/wiki/SM768
