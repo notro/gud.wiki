@@ -13,8 +13,11 @@ Wiki: https://github.com/notro/gud/wiki/Linux-Gadget-Driver
 
 ## Userspace Linux
 
-It should be possible to implement GUD in userspace using [USB FunctionFS](https://elixir.bootlin.com/linux/latest/source/drivers/usb/gadget/function/f_fs.c). The problem is that AFAICT this leads to a memcpy when the USB buffer crosses from the kernel into userspace.
+It should be possible to implement GUD in userspace using [USB FunctionFS](https://elixir.bootlin.com/linux/latest/source/drivers/usb/gadget/function/f_fs.c). The problem is that this leads to a memcpy when the USB buffer crosses from the kernel into userspace.
 This will degrade performance, but since I haven't tried it I don't know how severe that is.
+
+**05.10.2024**:  
+FunctionFS has DMA-BUF support now so that makes a userspace implementation interesting. I've started to write one in C but it's slow moving since I haven't got much time to work on this project nowadays.
 
 Going from userspace into the DRM buffers is no problem since they can be mmap'ed.
 
