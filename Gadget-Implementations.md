@@ -17,7 +17,7 @@ It should be possible to implement GUD in userspace using [USB FunctionFS](https
 This will degrade performance, but since I haven't tried it I don't know how severe that is.
 
 **05.10.2024**:  
-FunctionFS has DMA-BUF support now so that makes a userspace implementation interesting. I've started to write one in C but it's slow moving since I haven't got much time to work on this project nowadays.
+FunctionFS has DMA-BUF support now so that makes a userspace implementation interesting. Make sure your USB gadget device driver enables [usb_gadget->sg_supported](https://elixir.bootlin.com/linux/latest/C/ident/sg_supported).
 
 Going from userspace into the DRM buffers is no problem since they can be mmap'ed.
 
