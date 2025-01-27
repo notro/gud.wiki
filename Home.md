@@ -1,3 +1,6 @@
+**27.01.2025:**  
+GUD is now without a maintainer ([ref](https://gitlab.freedesktop.org/drm/misc/kernel/-/commit/e2a81c0cd7de6cb063058be304b18f200c64802b))
+
 GUD USB Display
 ---------------
 
